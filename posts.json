@@ -1,5 +1,66 @@
 [
  {
+  "slug": "cs-education-week-2026-stories-teach-coding",
+  "title": "Computer Science Education Week starts Monday: how story time already teaches coding",
+  "date": "2026-12-02",
+  "category": "Reading news",
+  "read": 3,
+  "color": "#3C8D5A",
+  "excerpt": "Computer Science Education Week runs from 7 to 13 December. You don't need a screen to join in: the picture books you already read together are full of the same thinking skills coders use.",
+  "body": [
+   {
+    "p": "Next week, schools and families around the world mark Computer Science Education Week, which runs from Monday 7 to Sunday 13 December 2026. The Computer Science Teachers Association describes it as a yearly call to inspire children to learn computer science, and its events are free to join, with no background in coding needed."
+   },
+   {
+    "p": "For parents of children aged 3 to 8, that can sound a little early. But coding is not really about typing on a computer. At its heart, it is a way of thinking: breaking a big job into small steps, putting those steps in the right order, spotting patterns, and fixing mistakes. Good news: picture books practise all of these every night."
+   },
+   {
+    "h": "Coding skills hiding in your bookshelf"
+   },
+   {
+    "ul": [
+     "Sequencing: stories have a beginning, a middle and an end. Asking \"what happened first, next, last?\" is the same skill as ordering instructions for a computer.",
+     "Patterns and loops: repeated refrains and cumulative tales, where each page adds one more thing, are just like the loops programmers use.",
+     "If-then thinking: choose-your-path books and simple \"what would happen if...\" questions build the logic behind every program.",
+     "Debugging: when a character tries, fails and tries a new way, children see that mistakes are part of solving a problem."
+    ]
+   },
+   {
+    "h": "A picture book made for this"
+   },
+   {
+    "p": "If you want one book that does this on purpose, try Hello Ruby: Adventures in Coding by Linda Liukas (Feiwel & Friends). Ruby is a small girl with a big imagination who meets snow leopards, foxes and messy robots. Her publisher explains that the story and its playful exercises teach children to break problems into parts, make step-by-step plans and look for patterns, all without a computer."
+   },
+   {
+    "h": "Screen-free ways to join in this week"
+   },
+   {
+    "ul": [
+     "Robot parent: let your child give you step-by-step instructions to walk to the sofa or make a sandwich. Follow them exactly, and laugh when a missing step goes wrong.",
+     "Story cards: draw four simple scenes from a favourite book, shuffle them, and ask your child to put them back in order.",
+     "Pattern hunt: while reading, count how many times a phrase repeats, then invent your own repeating line together.",
+     "Fix the bug: retell a familiar story with one thing out of order and see if your child can spot and fix it."
+    ]
+   },
+   {
+    "p": "None of these need special kits or apps. They simply turn the books you already love into little puzzles, and they help your child see that thinking carefully, step by step, can be playful."
+   },
+   {
+    "tip": "Tonight, after the story, ask your child to tell it back to you in exactly three steps: first, next, last. That is their very first algorithm."
+   }
+  ],
+  "sources": [
+   {
+    "title": "CSTA: CSEdWeek 2026",
+    "url": "https://www.csedweek.org"
+   },
+   {
+    "title": "Macmillan: Hello Ruby: Adventures in Coding by Linda Liukas",
+    "url": "https://us.macmillan.com/books/9781250065001"
+   }
+  ]
+ },
+ {
   "slug": "hidden-gem-picture-books-2026-beyond-the-bestsellers",
   "title": "Beyond the bestsellers: how to find hidden-gem picture books (and four to start with)",
   "date": "2026-12-02",
