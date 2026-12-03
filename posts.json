@@ -1,5 +1,67 @@
 [
  {
+  "slug": "best-picture-book-read-alouds-2026-librarian-picks",
+  "title": "The loudest, silliest read-alouds of 2026: a children's librarian's picks",
+  "date": "2026-12-03",
+  "category": "Book picks",
+  "read": 3,
+  "color": "#E0943A",
+  "excerpt": "A well-known children's librarian has shared her favourite picture books for reading out loud this year. Here are the highlights for ages 3 to 8, plus simple tricks to make any story time more fun.",
+  "body": [
+   {
+    "p": "Every December, librarian and children's book critic Betsy Bird runs a series called 31 Days, 31 Lists on her School Library Journal blog, A Fuse #8 Production. Each day brings a new list of favourite books from the year. This week's list is all about picture book read-alouds: the books that come alive when an adult reads them out loud to children."
+   },
+   {
+    "p": "Bird learned to judge read-alouds as a children's librarian leading story times. Her favourites share a few things: bold pictures, simple text, and words that beg to be performed, with sound effects, repeated lines and moments where children can join in."
+   },
+   {
+    "h": "Five picks to look for at your library"
+   },
+   {
+    "ul": [
+     "What a Big Yawn! by Marc Majewski: one child's morning yawn spreads across a whole town, from parents and pets to a magician and a ballet audience, before coming back home. Kirkus suggests it for ages 3 to 6 and notes its circular story suits bedtime.",
+     "Quietly... Quietly... Quack! by Jonty Howley: three naughty chicks sneak away from their sleeping mother, and listeners get to shout the big QUACK along with you.",
+     "The Very Noisy House by Sally Nicholls, illustrated by Gosia Herba: every spread is packed with sounds, from a snuffling hedgehog to a purring cat. Expect volume.",
+     "Bear for a Day by Corey R. Tabor: a bear rides off on a motorcycle, with little side comments that make it a great lap-reading book for one child.",
+     "Is This... Spring? by Helen Yoon: a spring-loving puppy gets a surprise when the season makes it sneeze."
+    ]
+   },
+   {
+    "p": "Bird also flags a few books that are very long or very loud, so it is worth flipping through a book once before reading it to a sleepy child at bedtime. For older listeners near the top of our age range, she singles out the early chapter book Venus Washington and the Lasagna Drama by Maisha Oso as a slapstick read-aloud for third graders."
+   },
+   {
+    "h": "Why performing a story matters"
+   },
+   {
+    "p": "Read-alouds with sounds and refrains are not just noisy fun. When children predict a repeated line, copy a sound or shout a word on cue, they are listening closely, playing with the sounds of language and taking part in the story. Those are the same habits that help young children get ready to read on their own."
+   },
+   {
+    "h": "Easy ways to read like a librarian"
+   },
+   {
+    "ul": [
+     "Preview the book: read it silently first so tongue twisters and page turns do not surprise you.",
+     "Give your child a job: let them make the animal noise or say the repeated line every time.",
+     "Play with your voice: whisper the quiet parts and slow down just before a big surprise.",
+     "Pause at the page turn: ask what might happen next before you reveal it."
+    ]
+   },
+   {
+    "tip": "Tonight, pick one word or sound in the story and make it your child's line. Pause each time it comes up and let them shout it. Watch how closely they listen for their turn."
+   }
+  ],
+  "sources": [
+   {
+    "title": "School Library Journal (A Fuse #8 Production): 31 Days, 31 Lists: 2026 Picture Book Readalouds",
+    "url": "https://afuse8production.slj.com/2026/12/02/31-days-31-lists-2026-picture-book-readalouds/"
+   },
+   {
+    "title": "Kirkus Reviews: What a Big Yawn! by Marc Majewski",
+    "url": "https://www.kirkusreviews.com/book-reviews/marc-majewski/what-a-big-yawn/"
+   }
+  ]
+ },
+ {
   "slug": "cs-education-week-2026-stories-teach-coding",
   "title": "Computer Science Education Week starts Monday: how story time already teaches coding",
   "date": "2026-12-02",
