@@ -1,5 +1,70 @@
 [
  {
+  "slug": "read-with-expression-how-your-voice-helps-kids-learn-words",
+  "title": "Your storytelling voice matters: what new research says about reading with expression",
+  "date": "2026-12-04",
+  "category": "Reading news",
+  "read": 3,
+  "color": "#C2547A",
+  "excerpt": "A new Boston University study links the way parents read aloud, with a lively voice and well-placed pauses, to stronger language skills in four- and five-year-olds. Here is what it found and how to use it at bedtime.",
+  "body": [
+   {
+    "p": "We often focus on what we read to our children: which books, how many, how often. A new study suggests that how we read may matter too. Researchers at Boston University looked closely at the sound of a parent's voice during story time, and the results offer a simple, free way to make bedtime books even more powerful."
+   },
+   {
+    "h": "What the researchers did"
+   },
+   {
+    "p": "The team invited 41 parents and their four- and five-year-olds to share a picture book that none of them had seen before. Parents were simply asked to read the way they normally would at home. The researchers recorded every reading and measured the melody of the voice (how much the pitch rose and fell) and the timing (speed, and where the reader paused). Children also took standard tests of vocabulary and overall language skills."
+   },
+   {
+    "h": "What they found"
+   },
+   {
+    "ul": [
+     "Children whose parents used a wider, more musical range of pitch tended to have larger vocabularies.",
+     "Children whose parents paused in odd places, in the middle of a phrase rather than at a comma, full stop or dramatic moment, tended to score lower on broader language skills.",
+     "These links were strongest in families who said they read together less often, suggesting expressive reading may matter most when story time is limited.",
+     "An earlier study by the same group found that children recalled more of a story when the reader used varied pitch and well-placed pauses."
+    ]
+   },
+   {
+    "p": "The study was published this autumn in the journal Early Childhood Research Quarterly. It is small, and it shows a connection rather than proof of cause and effect. The families were also mostly highly educated, so more research is needed. Still, the message fits what many teachers and librarians already notice: a lively read-aloud helps children follow the story and pick up new words."
+   },
+   {
+    "h": "Why your voice helps"
+   },
+   {
+    "p": "A rising and falling voice acts like a highlighter. It signals which words are important, who is speaking, and when something exciting or surprising is about to happen. Pauses in the right places give a young listener a moment to take in a new word or guess what comes next. Pauses in the wrong places can break a sentence apart and make the meaning harder to follow."
+   },
+   {
+    "h": "Easy ways to read with more expression"
+   },
+   {
+    "ul": [
+     "Preview the book quickly first, so you know where the jokes, surprises and page-turns are.",
+     "Give characters different voices, even simple ones: a little higher, a little lower, slower or faster.",
+     "Let your voice match the mood: soft and slow for sleepy pages, quick and bright for chases.",
+     "Pause at full stops, commas and just before a page-turn, not in the middle of a phrase.",
+     "Do not worry about performing perfectly. Warmth and enjoyment count more than acting skill."
+    ]
+   },
+   {
+    "tip": "Tonight, pick one favourite book and read it twice: once in your usual voice, then once as if you were telling it to a whole room of children. Ask your child which version they liked better, and why."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Early Childhood Research Quarterly (via PMC): How you read the text matters: caregiver oral reading prosody and preschoolers' language skills",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649322"
+   },
+   {
+    "title": "OSF Preprints (via Sciety): Caregiver oral reading prosody is associated with preschoolers' storybook listening comprehension",
+    "url": "https://sciety.org/articles/activity/10.31219/osf.io/y6haf_v1"
+   }
+  ]
+ },
+ {
   "slug": "fewer-words-big-fun-simple-picture-books-2026",
   "title": "Fewer words, more fun: why simple picture books are perfect for little readers",
   "date": "2026-12-04",
