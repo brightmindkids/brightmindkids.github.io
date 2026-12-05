@@ -1,5 +1,71 @@
 [
  {
+  "slug": "a-book-of-their-own-why-home-bookshelves-matter",
+  "title": "A book of their own: new research on why a home bookshelf matters for little readers",
+  "date": "2026-12-05",
+  "category": "Reading news",
+  "read": 3,
+  "color": "#6A5ACD",
+  "excerpt": "A huge new UK survey finds about 1 in 11 children has no book of their own at home, and ownership dipped for 5 to 8-year-olds. Here is why a small shelf of real books makes a big difference, and how to build one without spending much.",
+  "body": [
+   {
+    "p": "Owning a book is a small thing that turns out to matter a lot. This week the National Literacy Trust shared new figures on children's book ownership from its 2026 Annual Literacy Survey, which heard from more than 125,000 children and teens aged 5 to 18 across 479 UK schools."
+   },
+   {
+    "h": "What the new figures show"
+   },
+   {
+    "ul": [
+     "Around 9 in 10 children said they have a book of their own at home, which means roughly 1 in 11 do not.",
+     "Among children from lower-income families, that rises to about 1 in 7.",
+     "For the youngest group surveyed, ages 5 to 8, ownership slipped from 92.2% in 2025 to 90.1% in 2026, even as older students' numbers went up.",
+     "Girls were more likely than boys to say they own a book (92.9% versus 87.3%)."
+    ]
+   },
+   {
+    "p": "That dip among younger children stands out, because the early years are exactly when a familiar, well-loved book does its most important work."
+   },
+   {
+    "h": "Why printed books at home matter"
+   },
+   {
+    "p": "A separate study from researchers at the National Institute for Early Education Research at Rutgers, published earlier this year in JAMA Network Open and reported by Education Week, looked at nearly 7,000 U.S. families with children aged 3 to 5. Every additional 10 print books in the home was linked to 8% higher odds of parents reading aloud frequently. E-books showed no measurable link."
+   },
+   {
+    "p": "The researchers are careful to say this is a connection, not proof of cause. Still, the idea makes sense to any parent: a book you can see on the shelf is a book your child can carry over and say, \"Read this one!\" A file on a tablet rarely makes that invitation."
+   },
+   {
+    "h": "Building a little library without a big budget"
+   },
+   {
+    "ul": [
+     "Start with a low shelf or a basket your child can reach alone. Face a few covers outward so they catch the eye.",
+     "Mix new books with secondhand finds from charity shops, library sales and book swaps with other families.",
+     "Rotate the selection every couple of weeks so old favorites feel fresh again.",
+     "Ask relatives to give one book with every holiday or birthday gift, and write the date and a short note inside.",
+     "Keep borrowing from the library too. Owned books and borrowed books do different jobs, and both are valuable.",
+     "Let your child choose some books themselves. A book they picked feels more like theirs."
+    ]
+   },
+   {
+    "p": "Ten books does not have to mean ten new books. What matters is that your child has stories nearby, knows they belong to them, and has a grown-up happy to read them again and again."
+   },
+   {
+    "tip": "Tonight, let your child pick one book to be their very own. Write their name and today's date inside the cover together, then read it at bedtime."
+   }
+  ],
+  "sources": [
+   {
+    "title": "National Literacy Trust: Children and young people's book ownership in 2026",
+    "url": "https://literacytrust.org.uk/research-services/research-reports/children-and-young-peoples-book-ownership-in-2026/"
+   },
+   {
+    "title": "Education Week: Parents are reading less to preschool-age kids at home. What's to blame?",
+    "url": "https://www.edweek.org/teaching-learning/parents-are-reading-less-to-preschool-age-kids-at-home-whats-to-blame/2026/09"
+   }
+  ]
+ },
+ {
   "slug": "sleeping-away-for-the-holidays-bedtime-stories-that-travel",
   "title": "Sleeping away for the holidays? How a familiar bedtime story helps little ones feel at home",
   "date": "2026-12-05",
