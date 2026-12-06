@@ -65,7 +65,15 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px;padding:24px 0}
 .bcard{background:#fff;border-radius:22px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:8px}
 .bcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}.bcard h2{font-size:22px}.bcard p{margin:0;color:var(--soft);font-size:15px}
-@media(max-width:720px){.bk,.freeact{grid-template-columns:minmax(0,1fr)}}
+.bcard{transition:box-shadow .2s}.bcard:hover{box-shadow:0 18px 30px -18px rgba(31,42,74,.6)}
+.marquee{overflow:hidden;padding:26px 0 30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.track{display:flex;width:max-content;animation:books-scroll 36s linear infinite}
+.track:hover,.track:focus-within{animation-play-state:paused}
+.set{display:flex;gap:20px;padding-right:20px;flex:none}
+.marquee .bcard{width:250px;flex:none}
+@keyframes books-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+@media(max-width:720px){.bk,.freeact{grid-template-columns:minmax(0,1fr)}.marquee .bcard{width:220px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "The World Upon the Waves", "author": {"@type": "Organization", "name": "Bright Mind Kids"}, "image": "https://brightmindkids.github.io/covers/B0HSJS45XZ.jpg", "description": "Long ago, Allah chose a kind and patient man, Prophet Nuh (AS), to guide his people. When Allah told him to build a great ark, Nuh worked with faith and patience. Animals came two by two, the rain fell, and the ark floated safely on the waves until a dove returned with an olive branch. A warm retelling for young children about patience, trust in Allah and gratitude, followed by activity pages to enjoy together.", "typicalAgeRange": "4-8", "url": "https://brightmindkids.github.io/books/the-world-upon-the-waves.html", "sameAs": "https://www.amazon.com/dp/B0HSJS45XZ"}</script>
 </head>
