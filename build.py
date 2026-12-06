@@ -223,15 +223,7 @@ BOOK_CSS = """
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px;padding:24px 0}
 .bcard{background:#fff;border-radius:22px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:8px}
 .bcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}.bcard h2{font-size:22px}.bcard p{margin:0;color:var(--soft);font-size:15px}
-.bcard{transition:box-shadow .2s}.bcard:hover{box-shadow:0 18px 30px -18px rgba(31,42,74,.6)}
-.marquee{overflow:hidden;padding:26px 0 30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.track{display:flex;width:max-content;animation:books-scroll 36s linear infinite}
-.track:hover,.track:focus-within{animation-play-state:paused}
-.set{display:flex;gap:20px;padding-right:20px;flex:none}
-.marquee .bcard{width:250px;flex:none}
-@keyframes books-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
-@media(max-width:720px){.bk,.freeact{grid-template-columns:minmax(0,1fr)}.marquee .bcard{width:220px}}
+@media(max-width:720px){.bk,.freeact{grid-template-columns:minmax(0,1fr)}}
 """
 
 def build_books():
@@ -259,15 +251,10 @@ def build_books():
         out = page(f'{b["title"]} · Children\'s book by Bright Mind Kids', b.get("blurb", ""), body, depth=1, cur="books.html",
                    canonical=b["url"], image=b.get("cover", ""), jsonld=ld, extra_css=BOOK_CSS, ogtype="book")
         with open(b["url"], "w", encoding="utf-8") as f: f.write(out)
-    def bcard(b, hidden=False):
-        alt = "" if hidden else f"Cover of {e(b['title'])}"
-        attrs = ' aria-hidden="true" tabindex="-1"' if hidden else ""
-        return f'<a class="bcard" href="{e(b["url"])}"{attrs}><img src="{e(b.get("cover"))}" alt="{alt}" loading="lazy"><h2>{e(b["title"])}</h2><p>{e(b.get("blurb"))}</p><span class="btn" style="align-self:flex-start">See the book</span></a>'
-    cards = "".join(bcard(b) for b in books)
-    dup = "".join(bcard(b, True) for b in books)
+    cards = "".join(f'<a class="bcard" href="{e(b["url"])}"><img src="{e(b.get("cover"))}" alt="Cover of {e(b["title"])}" loading="lazy"><h2>{e(b["title"])}</h2><p>{e(b.get("blurb"))}</p><span class="btn" style="align-self:flex-start">See the book</span></a>' for b in books)
     body = f"""<main><div class="skyband"><div class="wrap"><h1 style="font-size:clamp(34px,5vw,54px);padding-top:30px">Our picture books</h1>
 <p style="max-width:40em">Gentle stories and activity books for children aged 3 to 8, each with a free printable activity to enjoy together.</p></div></div>
-<div class="marquee" role="region" aria-label="Our picture books"><div class="track"><div class="set">{cards}</div><div class="set" aria-hidden="true">{dup}</div></div></div><div class="wrap">{signup_block("books")}</div></main>"""
+<div class="wrap"><div class="shelf">{cards}</div>{signup_block("books")}</div></main>"""
     with open("books.html", "w", encoding="utf-8") as f:
         f.write(page("Our picture books · Bright Mind Kids", "Picture books for kids aged 3 to 8 by Bright Mind Kids, each with a free printable activity.", body, cur="books.html", canonical="books.html", extra_css=BOOK_CSS))
 
