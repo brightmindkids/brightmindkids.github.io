@@ -1,5 +1,73 @@
 [
  {
+  "slug": "ask-a-librarian-decodable-books-new-readers",
+  "title": "Ask a librarian: how libraries are helping new readers sound it out over winter break",
+  "date": "2026-12-10",
+  "category": "Parents",
+  "read": 3,
+  "color": "#3C8D5A",
+  "excerpt": "Libraries in New York are training their children's staff in how kids learn to read and stocking decodable books. Here is what that means, and how to use those books at home without losing the cozy read-aloud.",
+  "body": [
+   {
+    "p": "If your child is in kindergarten or first grade, you may have seen a note from the teacher about \"short a\" words or the \"sh\" sound, and wondered what to do with it at home. A new effort in New York suggests a helpful answer: ask your children's librarian."
+   },
+   {
+    "h": "What is happening in Brooklyn"
+   },
+   {
+    "p": "This fall, about 200 children's specialists and other staff at Brooklyn Public Library completed training in the science of reading, the research on how children learn to read. The course covers phonics (how letters link to sounds), hearing the sounds inside words, oral language, vocabulary, comprehension and fluency. The library worked with The Reading Institute, a nonprofit led by a Brooklyn College professor, to shorten a 10-hour teacher course into three hours for librarians. Staff at the New York Public Library and Queens Public Library are taking it too."
+   },
+   {
+    "p": "One library staffer put the reason simply: \"They don't get this in library school.\" Librarians do not teach reading lessons, but families ask them every day for books that match what children are learning in class."
+   },
+   {
+    "p": "The changes are practical. The library added decodable books to its shelves this fall and offers a take-home booklet for caregivers on how children learn letters and sounds. One librarian now explains big words before reading them aloud at storytime, instead of skipping picture books with rich vocabulary. Another helped a father find a book that matched exactly the letter sounds his daughter's teacher had mentioned."
+   },
+   {
+    "h": "What are decodable books?"
+   },
+   {
+    "p": "Decodable books are simple stories that use mostly the letter-sound patterns a child has already learned. Because almost every word can be sounded out, children practise decoding instead of guessing from the pictures. Research summarized by Reading Rockets links them to more accurate reading and to the confidence that comes from reading a whole book alone. They can feel a little plain, and that is fine: they are practice books, used for a season and then outgrown."
+   },
+   {
+    "h": "How to use them at home"
+   },
+   {
+    "ul": [
+     "Ask the teacher which sounds or patterns your child is working on this month.",
+     "Take that list to the library and ask for a decodable book that matches.",
+     "Let your child sound out words; gently read any word with a pattern they have not learned yet.",
+     "Keep sessions short, about five to ten minutes, and stop while it still feels like a win.",
+     "Keep the bedtime read-aloud too. Experts recommend pairing decodables with rich picture books you read to your child, which build vocabulary and a love of stories."
+    ]
+   },
+   {
+    "p": "Winter break is a lovely time to try this. A library visit, a small stack of practice books and a big stack of read-alouds can keep a new reader growing without turning the holidays into homework."
+   },
+   {
+    "tip": "Tonight, let your child read one short decodable page to you, then you read their favourite picture book to them. Practice first, treat second."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Chalkbeat New York: How Brooklyn librarians are training in the science of reading to back NYC schools' literacy shift",
+    "url": "https://www.chalkbeat.org/newyork/2026/11/24/brooklyn-public-library-science-of-reading-training-nyc-literacy/"
+   },
+   {
+    "title": "The 74: Brooklyn librarians train in science of reading to support NYC literacy push",
+    "url": "https://the74million.org/article/brooklyn-librarians-train-in-science-of-reading-to-support-nyc-literacy-push"
+   },
+   {
+    "title": "Reading Rockets: What are decodable books and why are they important?",
+    "url": "https://www.readingrockets.org/topics/curriculum-and-instruction/articles/what-are-decodable-books-and-why-are-they-important"
+   },
+   {
+    "title": "Ohio Families Engage (Ohio State University): What are decodable books?",
+    "url": "https://ohiofamiliesengage.osu.edu/resources/what-are-decodable-books/"
+   }
+  ]
+ },
+ {
   "slug": "true-stories-count-new-childrens-nonfiction-award-read-facts-aloud",
   "title": "True stories count too: a new children's nonfiction award, and how to read fact books aloud",
   "date": "2026-12-10",
