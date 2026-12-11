@@ -165,5 +165,12 @@
     "topic": "Ask your librarian for decodable books: helping new readers sound it out",
     "slug": "ask-a-librarian-decodable-books-new-readers",
     "media_id": "18234424723336227"
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "11:23",
+    "topic": "Skip the reading log: try a family Drop Everything and Read (D.E.A.R.) hour",
+    "slug": "drop-everything-and-read-winter-break-skip-the-reading-log",
+    "media_id": null
   }
 ]
