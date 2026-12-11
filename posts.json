@@ -1,5 +1,67 @@
 [
  {
+  "slug": "drop-everything-and-read-winter-break-skip-the-reading-log",
+  "title": "Skip the reading log this winter break: try a family Drop Everything and Read hour",
+  "date": "2026-12-11",
+  "category": "Parents",
+  "read": 3,
+  "color": "#E8604C",
+  "excerpt": "A new essay questions apps that count every minute children read. Here is why a no-tracking family reading time may build more joy, and how to set one up over the holidays.",
+  "body": [
+   {
+    "p": "Reading apps, charts and minute counters are everywhere, and many families will see a reading challenge come home before winter break. This week, an essay on the Fordham Institute's Flypaper blog asked a simple question: are we turning reading for fun into one more task to measure?"
+   },
+   {
+    "p": "The writer, Alicia Anderson, looks at Beanstack, a popular reading-tracker app used by schools and libraries, including an AI chatbot that talks with students to check whether they really read the books they logged. Her worry is that this replaces something better: chatting about a story with a parent, a friend or a teacher. Her alternative is old-fashioned and free. Drop Everything and Read, or D.E.A.R., a tradition made famous by Beverly Cleary's Ramona books, needs no login, quiz or report. Everyone just stops and reads."
+   },
+   {
+    "h": "What the research says about logs"
+   },
+   {
+    "p": "The essay is an opinion piece, but its concern lines up with an older study. Researchers Pak and Weseley followed second and third graders for two months. Children who had to keep a reading log grew less interested in reading for fun, and felt less positive about it, than children whose logs were voluntary. Teachers writing for Edutopia have reported the same pattern: when minutes become the goal, reading can start to feel like a chore."
+   },
+   {
+    "p": "That does not mean every chart is bad. If your child loves stickers and asks for one, enjoy it. The point is to notice whether tracking adds joy or pressure in your home."
+   },
+   {
+    "h": "How to run a family D.E.A.R. hour"
+   },
+   {
+    "ul": [
+     "Pick a cozy, regular time, such as after lunch or right after dinner, and give it a fun name.",
+     "Everyone reads, grown-ups included. Your child seeing you lost in a book is half the magic.",
+     "Pre-readers count too. Toddlers and preschoolers can look at pictures, retell a favourite story to a toy or listen to a sibling.",
+     "Let kids choose: picture books, comics, cookbooks, a library haul or the same dinosaur book for the fifth time.",
+     "Swap the minute count for a short chat afterwards: what was the funniest or most surprising part?",
+     "Keep it short at first. Ten calm minutes that end happily beat forty grumpy ones."
+    ]
+   },
+   {
+    "h": "If school sends a reading log"
+   },
+   {
+    "p": "Follow your child's teacher, of course. You can still keep the spirit light: let your child fill in the log themselves, add a drawing of their favourite page, or record one thing they loved instead of only the number of minutes."
+   },
+   {
+    "tip": "Tonight, announce a surprise D.E.A.R. moment: set a gentle timer for 10 minutes, grab blankets and books, and read side by side. When it rings, ask, \"Which picture would you jump into?\""
+   }
+  ],
+  "sources": [
+   {
+    "title": "Fordham Institute (Flypaper): On Beanstack and D.E.A.R. time",
+    "url": "https://fordhaminstitute.org/national/commentary/beanstack-and-dear-time"
+   },
+   {
+    "title": "Reading Rockets: The effect of mandatory reading logs on children's motivation to read",
+    "url": "https://www.readingrockets.org/research-by-topic/effect-mandatory-reading-logs-children-s-motivation-read"
+   },
+   {
+    "title": "Edutopia: When Reading Logs Backfire, What Can Teachers Do Instead?",
+    "url": "https://www.edutopia.org/article/when-reading-logs-backfire-what-can-teachers-do-instead"
+   }
+  ]
+ },
+ {
   "slug": "ask-a-librarian-decodable-books-new-readers",
   "title": "Ask a librarian: how libraries are helping new readers sound it out over winter break",
   "date": "2026-12-10",
