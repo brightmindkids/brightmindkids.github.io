@@ -386,5 +386,13 @@
     "slug": "is-this-a-plum-waterstones-childrens-book-of-the-year-2026",
     "folder": "2026-12-19-1123-peek-through-books",
     "media_id": "18132461767847328"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "14:23",
+    "topic": "Story time is secret coding practice: sequencing, loops, if-then and debugging in picture books",
+    "slug": "cs-education-week-2026-stories-teach-coding",
+    "folder": "2026-12-19-1423-story-time-coding",
+    "media_id": null
   }
 ]
