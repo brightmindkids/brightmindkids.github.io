@@ -1,0 +1,42 @@
+{
+ "slug": "sami-says-sorry-tower",
+ "title": "Oops! Sami knocked down Lina's tower",
+ "manner": "Saying sorry",
+ "scenes": [
+  {"bg": "home",
+   "chars": [{"id": "lina", "x": 0.64, "expr": "proud", "pose": "hands_up"}, {"id": "sami", "x": 0.25, "expr": "happy", "pose": "down"}],
+   "props": [{"id": "blocks", "x": 0.47, "y": 0.75, "scale": 1.3}],
+   "lines": [{"who": "narrator", "text": "What do you say when you make a mistake? Let's find out with Sami!"},
+             {"who": "lina", "text": "Look, Sami! My tower almost touches the sky!"}]},
+  {"bg": "home",
+   "chars": [{"id": "sami", "x": 0.3, "expr": "surprised", "pose": "cover"}, {"id": "lina", "x": 0.7, "expr": "cry", "pose": "down", "flip": true}],
+   "props": [{"id": "blocks", "x": 0.5, "y": 0.78}, {"id": "ball", "x": 0.86, "y": 0.8, "scale": 0.7}],
+   "lines": [{"who": "narrator", "text": "But Sami ran past with his ball... and crash! The tower fell down."},
+             {"who": "lina", "text": "My tower! It's all broken!"}]},
+  {"bg": "home",
+   "chars": [{"id": "sami", "x": 0.45, "expr": "thinking", "pose": "down"}],
+   "props": [{"id": "ball", "x": 0.78, "y": 0.79, "scale": 0.8}],
+   "lines": [{"who": "narrator", "text": "Sami wanted to run away and pretend it wasn't him."},
+             {"who": "narrator", "text": "Then he thought: how would I feel if it was my tower?"}]},
+  {"bg": "home",
+   "chars": [{"id": "sami", "x": 0.33, "expr": "sad", "pose": "hold"}, {"id": "lina", "x": 0.68, "expr": "sad", "pose": "down", "flip": true}],
+   "lines": [{"who": "sami", "text": "I'm sorry, Lina. I wasn't careful."},
+             {"who": "sami", "text": "Can I help you build it again?"}]},
+  {"bg": "home",
+   "chars": [{"id": "lina", "x": 0.65, "expr": "shy", "pose": "down", "flip": true}, {"id": "sami", "x": 0.33, "expr": "happy", "pose": "hold"}],
+   "props": [{"id": "blocks", "x": 0.5, "y": 0.77}],
+   "lines": [{"who": "lina", "text": "Okay. You can put the red block on top."}]},
+  {"bg": "home",
+   "chars": [{"id": "sami", "x": 0.3, "expr": "big_smile", "pose": "hands_up"}, {"id": "lina", "x": 0.7, "expr": "big_smile", "pose": "hands_up", "flip": true}],
+   "props": [{"id": "blocks", "x": 0.5, "y": 0.76, "scale": 1.5}],
+   "sparkle": true,
+   "lines": [{"who": "lina", "text": "Wow! It's even taller now!"},
+             {"who": "narrator", "text": "A real sorry, and a helping hand, can fix more than towers. They fix hearts too."}]}
+ ],
+ "chant": ["I'm sorry", "Can I help?"],
+ "youtube": {
+  "title": "Sami Says Sorry | Good Manners Story for Kids #shorts",
+  "description": "Sami knocks down his sister's block tower by accident. Will he run away, or say sorry and help fix it? A gentle 1-minute story that teaches kids how to say sorry and make things right.\n\nSay it with Sami: \"I'm sorry\" and \"Can I help?\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": ["good manners for kids", "saying sorry", "kids stories", "bedtime stories", "manners story", "kindness for kids", "storytime", "preschool learning", "kids shorts", "social skills for kids"]
+ }
+}
