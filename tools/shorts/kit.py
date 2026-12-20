@@ -144,56 +144,76 @@ POSES = {  # (left arm angle, right arm angle), measured from straight down; lef
 }
 
 
-def character_svg(cid, expr="happy", pose="down"):
+CLOSED_EYES = ("shy", "big_smile", "proud", "cry")
+
+
+def _mouth_open(level=2):
+    ry = 16 if level >= 2 else 9
+    return (f'<ellipse cx="0" cy="34" rx="{15 if level >= 2 else 13}" ry="{ry}" fill="#8E2F2F"/>'
+            f'<ellipse cx="0" cy="{34+ry*0.45:.0f}" rx="9" ry="{ry*0.4:.0f}" fill="#F28B82"/>')
+
+
+def character_svg(cid, expr="happy", pose="down", pid=None):
+    """One character, feet at (0,0). With pid, the parts get ids so render.py can animate them:
+    {pid}_up (everything above the legs), {pid}_al / {pid}_ar (arms, pivot at the shoulders),
+    {pid}_head (pivot at the neck), {pid}_eyes, {pid}_mc (mouth closed), {pid}_mo1 / {pid}_mo2 (mouth open)."""
     c = CAST[cid]
     hr, hy, tt, tb, tw, leg, arm = PROPORTIONS[c["kind"]]
     skin = c["skin"]
-    parts = []
-    # legs + shoes
-    for s in (-1, 1):
-        lx = s * tw * 0.22
-        parts.append(f'<rect x="{lx-17}" y="{-leg-6}" width="34" height="{leg}" rx="16" fill="{skin if c.get("dress") else c["bottom"]}"/>')
-        parts.append(f'<ellipse cx="{lx + s*8}" cy="-8" rx="30" ry="16" fill="{c["shoe"]}"/>')
-    # torso (dress flares)
+    i = (lambda k: f' id="{pid}_{k}"') if pid else (lambda k: "")
+    legs, up = [], []
+    for s_ in (-1, 1):
+        lx = s_ * tw * 0.22
+        legs.append(f'<rect x="{lx-17}" y="{-leg-6}" width="34" height="{leg}" rx="16" fill="{skin if c.get("dress") else c["bottom"]}"/>')
+        legs.append(f'<ellipse cx="{lx + s_*8}" cy="-8" rx="30" ry="16" fill="{c["shoe"]}"/>')
     if c.get("dress"):
         bot = tb + (40 if c["kind"] == "adult" else 22)
-        parts.append(f'<path d="M{-tw/2+8},{tt+10} Q0,{tt-18} {tw/2-8},{tt+10} L{tw/2+34},{bot} Q0,{bot+18} {-tw/2-34},{bot} Z" fill="{c["top"]}"/>')
+        up.append(f'<path d="M{-tw/2+8},{tt+10} Q0,{tt-18} {tw/2-8},{tt+10} L{tw/2+34},{bot} Q0,{bot+18} {-tw/2-34},{bot} Z" fill="{c["top"]}"/>')
     else:
-        parts.append(f'<rect x="{-tw/2+18}" y="{tb-20}" width="{tw-36}" height="44" rx="14" fill="{c["bottom"]}"/>')
-        parts.append(f'<rect x="{-tw/2}" y="{tt}" width="{tw}" height="{tb-tt}" rx="{tw*0.32}" fill="{c["top"]}"/>')
-    # arms
+        legs.append(f'<rect x="{-tw/2+18}" y="{tb-20}" width="{tw-36}" height="44" rx="14" fill="{c["bottom"]}"/>')
+        up.append(f'<rect x="{-tw/2}" y="{tt}" width="{tw}" height="{tb-tt}" rx="{tw*0.32}" fill="{c["top"]}"/>')
     la, ra = POSES.get(pose, POSES["down"])
     sy = tt + 30
     al = arm
-    if pose == "cover":  # forearms up to the mouth
-        for s_ in (-1, 1):
+    if pose == "cover":
+        for s_, k in ((-1, "al"), (1, "ar")):
             ex_, ey_ = s_ * (tw / 2 + 6), sy + al * 0.5
             hx_, hy_ = s_ * 20, hy + 40
-            parts.append(f'<path d="M{s_*(tw/2-12)},{sy} L{ex_},{ey_} L{hx_},{hy_}" stroke="{skin}" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-            parts.append(f'<line x1="{s_*(tw/2-12)}" y1="{sy}" x2="{s_*(tw/2-12)+(ex_-s_*(tw/2-12))*0.5}" y2="{sy+(ey_-sy)*0.5}" stroke="{c["top"]}" stroke-width="42" stroke-linecap="round"/>')
+            up.append(f'<g{i(k)}><path d="M{s_*(tw/2-12)},{sy} L{ex_},{ey_} L{hx_},{hy_}" stroke="{skin}" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+                      f'<line x1="{s_*(tw/2-12)}" y1="{sy}" x2="{s_*(tw/2-12)+(ex_-s_*(tw/2-12))*0.5}" y2="{sy+(ey_-sy)*0.5}" stroke="{c["top"]}" stroke-width="42" stroke-linecap="round"/></g>')
     else:
-        parts.append(_arm(-tw/2 + 12, sy, la, al, c["top"], skin))
-        parts.append(_arm(tw/2 - 12, sy, ra, al, c["top"], skin))
-    # neck + head
-    parts.append(f'<rect x="-16" y="{tt-26}" width="32" height="34" rx="10" fill="{skin}"/>')
+        up.append(f'<g{i("al")}>{_arm(-tw/2 + 12, sy, la, al, c["top"], skin)}</g>')
+        up.append(f'<g{i("ar")}>{_arm(tw/2 - 12, sy, ra, al, c["top"], skin)}</g>')
+    up.append(f'<rect x="-16" y="{tt-26}" width="32" height="34" rx="10" fill="{skin}"/>')
+    blush = 0.75 if expr in ("shy", "big_smile", "proud") else 0.45
     head = [_hair_back(c, hr),
             f'<circle cx="{-hr+2}" cy="8" r="16" fill="{skin}"/><circle cx="{hr-2}" cy="8" r="16" fill="{skin}"/>',
             f'<circle cx="0" cy="0" r="{hr}" fill="{skin}"/>',
             _hair_front(c, hr),
-            f'<ellipse cx="-46" cy="22" rx="14" ry="9" fill="#F28B82" opacity="{0.75 if expr in ("shy","big_smile","proud") else 0.45}"/>',
-            f'<ellipse cx="46" cy="22" rx="14" ry="9" fill="#F28B82" opacity="{0.75 if expr in ("shy","big_smile","proud") else 0.45}"/>',
-            _eyes(expr), _mouth(expr)]
+            f'<ellipse cx="-46" cy="22" rx="14" ry="9" fill="#F28B82" opacity="{blush}"/>',
+            f'<ellipse cx="46" cy="22" rx="14" ry="9" fill="#F28B82" opacity="{blush}"/>',
+            f'<g{i("eyes")}>{_eyes(expr)}</g>']
     if c.get("glasses"):
         head.append(f'<g stroke="{INK}" stroke-width="4" fill="none"><circle cx="-30" cy="-6" r="20"/><circle cx="30" cy="-6" r="20"/><path d="M-10,-8 q10,-6 20,0"/></g>')
     if c.get("beard"):
         head.append(f'<path d="M{-hr+10},22 C{-hr+16},{hr+8} {hr-16},{hr+8} {hr-10},22 C{hr-26},{62} {-hr+26},{62} {-hr+10},22Z" fill="{c["hair_c"]}"/>')
-    parts.append(f'<g transform="translate(0,{hy})">{"".join(head)}</g>')
-    if pose == "cover":  # hands in front of the mouth, drawn above the face
-        parts.append(f'<circle cx="-14" cy="{hy+34}" r="22" fill="{skin}"/><circle cx="14" cy="{hy+34}" r="22" fill="{skin}"/>')
-    return "".join(parts)
+    head.append(f'<g{i("mc")}>{_mouth(expr)}</g>')
+    if pid:
+        head.append(f'<g{i("mo1")} style="display:none">{_mouth_open(1)}</g><g{i("mo2")} style="display:none">{_mouth_open(2)}</g>')
+    up.append(f'<g{i("head")}><g transform="translate(0,{hy})">{"".join(head)}</g></g>')
+    if pose == "cover":
+        up.append(f'<circle cx="-14" cy="{hy+34}" r="22" fill="{skin}"/><circle cx="14" cy="{hy+34}" r="22" fill="{skin}"/>')
+    return "".join(legs) + f'<g{i("up")}>{"".join(up)}</g>'
 
 
-def place_character(ch):
+def rig(cid, pose="down"):
+    """Pivot points for animation, in the character's own coordinates."""
+    c = CAST[cid]
+    hr, hy, tt, tb, tw, leg, arm = PROPORTIONS[c["kind"]]
+    return {"shoulderL": [-tw/2 + 12, tt + 30], "shoulderR": [tw/2 - 12, tt + 30], "neck": [0, tt], "eyeY": -6}
+
+
+def place_character(ch, pid=None):
     """ch: {id, x (0-1), expr, pose, flip, scale, y (optional ground override 0-1)}"""
     c = CAST[ch["id"]]
     x = ch.get("x", 0.5) * W
@@ -201,7 +221,9 @@ def place_character(ch):
     s = ch.get("scale", 1.0) * c.get("scale", 1.0) * 1.38
     fx = -1 if ch.get("flip") else 1
     shadow = f'<ellipse cx="{x:.0f}" cy="{y+4:.0f}" rx="{100*s:.0f}" ry="{16*s:.0f}" fill="#00000022"/>'
-    return shadow + f'<g transform="translate({x:.0f},{y:.0f}) scale({fx*s:.3f},{s:.3f})">{character_svg(ch["id"], ch.get("expr", "happy"), ch.get("pose", "down"))}</g>'
+    hop = f' id="{pid}_hop"' if pid else ""
+    return (shadow + f'<g{hop}><g transform="translate({x:.0f},{y:.0f}) scale({fx*s:.3f},{s:.3f})">'
+            f'{character_svg(ch["id"], ch.get("expr", "happy"), ch.get("pose", "down"), pid)}</g></g>')
 
 
 # ---------------------------------------------------------------- backgrounds
@@ -365,17 +387,17 @@ def place_prop(p):
     return f'<g transform="translate({x:.0f},{y:.0f}) scale({s:.2f})">{PROPS[p["id"]]}</g>'
 
 
-def scene_svg(scene):
+def scene_svg(scene, animate=False):
     """scene: {bg, chars:[...], props:[...], sparkle: bool}. Returns a complete <svg> (1080x1920)."""
     bg = BACKGROUNDS[scene.get("bg", "home")]()
     props_back = "".join(place_prop(p) for p in scene.get("props", []) if p.get("behind"))
     props_front = "".join(place_prop(p) for p in scene.get("props", []) if not p.get("behind"))
     # draw characters further back (smaller y) first
-    chars = sorted(scene.get("chars", []), key=lambda c: c.get("y", GROUND / H))
-    people = "".join(place_character(c) for c in chars)
+    chars = sorted(enumerate(scene.get("chars", [])), key=lambda ic: ic[1].get("y", GROUND / H))
+    people = "".join(place_character(c, f"c{i}" if animate else None) for i, c in chars)
     sparkle = ""
     if scene.get("sparkle"):
-        sparkle = "".join(f'<g transform="translate({x},{y}) scale({s})">{PROPS["star" if i % 2 else "heart"]}</g>'
+        sparkle = "".join(f'<g class="twinkle" data-x="{x}" data-y="{y}" data-s="{s}" transform="translate({x},{y}) scale({s})">{PROPS["star" if i % 2 else "heart"]}</g>'
                           for i, (x, y, s) in enumerate([(170, 640, .45), (910, 600, .55), (220, 980, .35), (880, 960, .4), (540, 560, .35)]))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             f'{bg}{props_back}{people}{props_front}{sparkle}</svg>')

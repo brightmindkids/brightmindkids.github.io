@@ -181,6 +181,108 @@ def endcard_html(words):
 </div></div>"""
 
 
+ANIM_JS = r"""
+function q(id){ return document.getElementById(id); }
+window.frame = function(t, f){
+  const D = window.ANIM;
+  const dur = D.dur;
+  const cam = q('cam');
+  const z = 1 + 0.05 * Math.min(1, t / dur);
+  cam.style.transform = `scale(${z})`;
+  const fade = Math.min(1, t / 0.22, Math.max(0, (dur - t)) / 0.22);
+  q('fade').style.opacity = (1 - fade).toFixed(3);
+  D.chars.forEach((c, i) => {
+    const ph = i * 1.7 + 0.4;
+    const lv = c.lv[f] || 0;
+    const talking = lv > 0 || (c.lv[f-2] || 0) > 0 || (c.lv[f+2] || 0) > 0;
+    const bob = Math.sin(2 * Math.PI * t / 1.7 + ph) * 4;
+    const up = q(c.pid + '_up'); if (up) up.setAttribute('transform', `translate(0,${bob.toFixed(2)})`);
+    const nk = c.rig.neck;
+    let tilt = Math.sin(t * 0.9 + ph) * 2.2;
+    if (talking) tilt += Math.sin(t * 8.5 + ph) * 3;
+    const hd = q(c.pid + '_head'); if (hd) hd.setAttribute('transform', `rotate(${tilt.toFixed(2)} ${nk[0]} ${nk[1]})`);
+    const closed = ['shy','big_smile','proud','cry'].includes(c.expr);
+    const ey = c.rig.eyeY;
+    const blink = !closed && ((t + ph * 0.8) % 3.3) < 0.12;
+    const eyes = q(c.pid + '_eyes'); if (eyes) eyes.setAttribute('transform', blink ? `translate(0,${ey}) scale(1,0.12) translate(0,${-ey})` : '');
+    const mc = q(c.pid + '_mc'), m1 = q(c.pid + '_mo1'), m2 = q(c.pid + '_mo2');
+    if (mc && m1 && m2) { mc.style.display = lv ? 'none' : ''; m1.style.display = lv === 1 ? '' : 'none'; m2.style.display = lv === 2 ? '' : 'none'; }
+    const sL = c.rig.shoulderL, sR = c.rig.shoulderR;
+    let aL = Math.sin(t * 2 + ph) * 2.5, aR = -Math.sin(t * 2 + ph) * 2.5;
+    if (c.pose === 'wave') aR = Math.sin(t * 7) * 18;
+    if (c.pose === 'hands_up') { aL = Math.sin(t * 6) * 9; aR = -Math.sin(t * 6) * 9; }
+    if (c.pose === 'open') { aL = Math.sin(t * 3 + ph) * 6; aR = -Math.sin(t * 3 + ph) * 6; }
+    if (talking && (c.pose === 'down' || c.pose === 'hold')) aR += Math.sin(t * 5) * 7;
+    const al = q(c.pid + '_al'); if (al) al.setAttribute('transform', `rotate(${aL.toFixed(2)} ${sL[0]} ${sL[1]})`);
+    const ar = q(c.pid + '_ar'); if (ar) ar.setAttribute('transform', `rotate(${aR.toFixed(2)} ${sR[0]} ${sR[1]})`);
+    let hop = 0;
+    if (c.pose === 'hands_up') hop = -Math.abs(Math.sin(t * 5.2 + ph)) * 26;
+    if (c.expr === 'surprised' && t < 0.5) hop = -Math.sin(t / 0.5 * Math.PI) * 30;
+    const hp = q(c.pid + '_hop'); if (hp) hp.setAttribute('transform', `translate(0,${hop.toFixed(1)})`);
+  });
+  document.querySelectorAll('.twinkle').forEach((g, i) => {
+    const s = parseFloat(g.dataset.s) * (1 + 0.18 * Math.sin(t * 4 + i));
+    g.setAttribute('transform', `translate(${g.dataset.x},${parseFloat(g.dataset.y) - 10 * Math.sin(t * 2 + i)}) rotate(${10 * Math.sin(t * 3 + i)}) scale(${s.toFixed(3)})`);
+  });
+  document.querySelectorAll('.cap').forEach(el => {
+    const a = parseFloat(el.dataset.a), b = parseFloat(el.dataset.b);
+    const on = t >= a && t <= b;
+    el.style.display = on ? '' : 'none';
+    if (on) { const k = Math.min(1, (t - a) / 0.15); el.style.transform = `translateY(${(1 - k) * 30}px) scale(${0.94 + 0.06 * k})`; el.style.opacity = k; }
+  });
+  const bn = q('banner');
+  if (bn) { const k = Math.min(1, t / 0.35); bn.style.transform = `translateY(${(1 - k) * -60}px) scale(${0.9 + 0.1 * k + 0.012 * Math.sin(t * 3)})`; bn.style.opacity = k; }
+  document.querySelectorAll('.card').forEach((el, i) => {
+    const a = D.cards ? D.cards[i] : 0;
+    if (t < a) { el.style.opacity = 0; return; }
+    const k = Math.min(1, (t - a) / 0.25);
+    const pop = k < 1 ? 0.6 + 0.5 * k : 1 + 0.03 * Math.sin((t - a) * 6);
+    el.style.opacity = 1; el.style.transform = `scale(${pop.toFixed(3)})`;
+  });
+  document.querySelectorAll('.conf').forEach((el, i) => {
+    const y0 = parseFloat(el.dataset.y);
+    el.style.transform = `translateY(${((y0 + t * (60 + i % 5 * 25)) % 2000) - y0}px) rotate(${t * 90 + i * 17}deg)`;
+  });
+}
+"""
+
+
+def _caption_block(text, who):
+    inner = caption_html(text, who)
+    return inner.replace('<div style="position:absolute;left:0;top:0;width:1080px;height:1920px">', "", 1).rsplit("</div>", 1)[0]
+
+
+def scene_page(sc, caps, story, dur, chars):
+    caps_html = "".join(f'<div class="cap" data-a="{a:.3f}" data-b="{b_:.3f}" style="display:none;position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 85%">{_caption_block(text, who)}</div>'
+                        for k, a, b_, who, text in caps)
+    banner = ""
+    if story:
+        banner = f'<div id="banner" style="position:absolute;left:0;top:0;width:1080px;height:600px;transform-origin:50% 20%">{banner_html(story["title"], story.get("manner", "Good manners"))}</div>'
+    data = json.dumps({"dur": dur, "chars": chars})
+    return ("<!doctype html><html><head>" + font_css() + "</head><body style='width:1080px;height:1920px;overflow:hidden;position:relative'>"
+            f"<div id='cam' style='position:absolute;inset:0;transform-origin:50% 62%'>{kit.scene_svg(sc, animate=True)}</div>"
+            f"{caps_html}{banner}<div id='fade' style='position:absolute;inset:0;background:#FFF8EC;opacity:1'></div>"
+            f"<script>window.ANIM={data};{ANIM_JS}</script></body></html>")
+
+
+def end_page(words, times, dur):
+    cols = ["#E0943A", "#236A78", "#E8604C", "#C2547A"]
+    cards = "".join(f'<div class="card" style="opacity:0;margin:22px auto;width:820px;background:#fff;border:6px solid {cols[i%4]};border-radius:40px;padding:30px;'
+                    f'font:700 84px Fredoka;color:{cols[i%4]};box-shadow:0 12px 0 {cols[i%4]}33">{html.escape(w)}</div>' for i, w in enumerate(words))
+    rnd = random.Random(3)
+    conf = "".join(f'<div class="conf" data-y="{(y := rnd.randint(-200,1900))}" style="position:absolute;left:{rnd.randint(0,1060)}px;top:{y}px;width:18px;height:18px;border-radius:4px;'
+                   f'background:{rnd.choice(cols+["#FFC94A"])};opacity:.5"></div>' for _ in range(70))
+    data = json.dumps({"dur": dur, "chars": [], "cards": times})
+    return ("<!doctype html><html><head>" + font_css() + "</head><body style='width:1080px;height:1920px;overflow:hidden;position:relative;background:#E9F6F2'>"
+            f"<div id='cam' style='position:absolute;inset:0'>{conf}"
+            "<div style='position:absolute;top:300px;left:0;right:0;text-align:center'>"
+            "<div style='display:inline-block;background:#1F2A4A;color:#FFC94A;font:700 44px Fredoka;letter-spacing:2px;padding:16px 40px;border-radius:999px'>SAY IT WITH ME!</div>"
+            f"<div style='margin-top:60px'>{cards}</div>"
+            "<div style='margin-top:80px;font:700 54px Fredoka;color:#1F2A4A'>A new kindness story every day 💛</div></div></div>"
+            "<div id='fade' style='position:absolute;inset:0;background:#FFF8EC;opacity:1'></div>"
+            f"<script>window.ANIM={data};{ANIM_JS}</script></body></html>")
+
+
 def shoot(page, body, path, transparent=False):
     page.set_content("<!doctype html><html><head>" + font_css() + "</head><body>" + body + "</body></html>")
     page.evaluate("document.fonts.ready.then(() => document.fonts.size)")
@@ -283,60 +385,60 @@ def render(story_path, out_path):
          "[0:a]aresample=44100,volume=1.6[v];[1:a]volume=0.085[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
          "-map", "[a]", "-ar", "44100", "-ac", "2", str(tmp / "mix.wav")])
 
-    # 3) images
+    # 3) animated frames, rendered one by one in Chromium and piped into ffmpeg
+    chant_times = [st - e0 for si_, st, en, who, text, wav in timeline if si_ == -1][1:1 + len(chant)]
+    levels = {}  # (scene, char index) -> per-frame mouth level for lines that character speaks
+    for si, sc in enumerate(story["scenes"]):
+        s0, s1 = scene_spans[si]
+        nfr = int(round((s1 - s0) * FPS))
+        for ci, ch in enumerate(sc.get("chars", [])):
+            arr = np.zeros(nfr, dtype="int8")
+            for tsi, st, en, who, text, wav in timeline:
+                if tsi == si and who == ch["id"]:
+                    d, _ = sf.read(str(wav), dtype="float32")
+                    hop = SR // FPS
+                    rms = np.array([np.sqrt(np.mean(d[k:k + hop] ** 2)) if k < len(d) else 0 for k in range(0, len(d), hop)])
+                    if rms.max() > 0:
+                        rms /= rms.max()
+                    f0 = int((st - s0) * FPS)
+                    for k, r in enumerate(rms):
+                        if 0 <= f0 + k < nfr:
+                            arr[f0 + k] = 2 if r > 0.45 else 1 if r > 0.14 else 0
+            levels[(si, ci)] = arr.tolist()
+            if os.environ.get("SHORTS_DEBUG"): print("levels", si, ci, ch["id"], int((arr > 0).sum()), "of", nfr)
+
     from playwright.sync_api import sync_playwright
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
+                            "-i", str(tmp / "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+                            "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)],
+                           stdin=subprocess.PIPE)
     with sync_playwright() as p:
         b = p.chromium.launch()
         page = b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
         for si, sc in enumerate(story["scenes"]):
-            shoot(page, kit.scene_svg(sc), tmp / f"scene{si}.png")
-        shoot(page, banner_html(story["title"], story.get("manner", "Good manners")), tmp / "banner.png", transparent=True)
-        for k, (si, st, en, who, text, wav) in enumerate(timeline):
-            if text:
-                shoot(page, caption_html(text, who), tmp / f"cap{k}.png", transparent=True)
-        shoot(page, endcard_html(chant or ["Be kind!"]), tmp / "end.png")
+            s0, s1 = scene_spans[si]
+            caps = [(k, st - s0 - 0.08, en - s0 + 0.25, who, text) for k, (tsi, st, en, who, text, wav) in enumerate(timeline) if tsi == si and text]
+            chars = [{"pid": f"c{ci}", "pose": ch.get("pose", "down"), "expr": ch.get("expr", "happy"), "rig": kit.rig(ch["id"]),
+                      "lv": levels[(si, ci)]} for ci, ch in enumerate(sc.get("chars", []))]
+            page.set_content(scene_page(sc, caps, story if si == 0 else None, s1 - s0, chars))
+            if os.environ.get("SHORTS_DEBUG"):
+                print("page", si, [(c["pid"], sum(1 for v in c["lv"] if v)) for c in chars],
+                      page.evaluate("window.ANIM.chars.map(c => [c.pid, c.lv.filter(v => v > 0).length])"))
+            page.evaluate("document.fonts.ready.then(() => 1)")
+            for f in range(int(round((s1 - s0) * FPS))):
+                page.evaluate(f"frame({f / FPS:.4f}, {f})")
+                if os.environ.get("SHORTS_DEBUG") and f % 15 == 0:
+                    print("dbg", si, f, page.evaluate("Array.from(document.querySelectorAll('[id$=_mo1],[id$=_mo2]')).filter(e => e.style.display !== 'none').map(e => e.id)"))
+                enc.stdin.write(page.screenshot(type="jpeg", quality=88))
+        page.set_content(end_page(chant or ["Be kind!"], chant_times, end_span[1] - end_span[0]))
+        page.evaluate("document.fonts.ready.then(() => 1)")
+        for f in range(int(round((end_span[1] - end_span[0]) * FPS))):
+            page.evaluate(f"frame({f / FPS:.4f}, {f})")
+            enc.stdin.write(page.screenshot(type="jpeg", quality=88))
         b.close()
-
-    # 4) video segments: slow zoom on each scene + captions
-    segs = []
-    for si, sc in enumerate(story["scenes"]):
-        s0, s1 = scene_spans[si]
-        dur = s1 - s0
-        frames = int(round(dur * FPS))
-        z_end = 1.07
-        zx = "iw/2-(iw/zoom/2)" + ("" if si % 2 == 0 else "+20")
-        inputs = ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(tmp / f"scene{si}.png")]
-        filt = (f"[0:v]scale=1188:2112,zoompan=z='min(1+{(z_end-1)/max(frames,1):.6f}*on,{z_end})':x='{zx}':y='ih/2-(ih/zoom/2)':"
-                f"d=1:s=1080x1920:fps={FPS}[bg]")
-        last = "bg"
-        idx = 1
-        overlays = []
-        if si == 0:  # hook banner during the first scene
-            overlays.append((tmp / "banner.png", 0.0, dur))
-        for k, (tsi, st, en, who, text, wav) in enumerate(timeline):
-            if tsi == si and text:
-                overlays.append((tmp / f"cap{k}.png", st - s0 - 0.08, en - s0 + 0.25))
-        for png, a, z in overlays:
-            inputs += ["-i", str(png)]
-            filt += f";[{last}][{idx}:v]overlay=0:0:enable='between(t,{max(0,a):.3f},{z:.3f})'[o{idx}]"
-            last = f"o{idx}"
-            idx += 1
-        filt += f";[{last}]fade=t=in:st=0:d=0.25,fade=t=out:st={max(0,dur-0.25):.3f}:d=0.25,format=yuv420p[out]"
-        seg = tmp / f"seg{si}.mp4"
-        run(["ffmpeg", "-y", *inputs, "-filter_complex", filt, "-map", "[out]", "-t", f"{dur:.3f}", "-r", str(FPS),
-             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", str(seg)])
-        segs.append(seg)
-    e0, e1 = end_span
-    dur = e1 - e0
-    seg = tmp / "seg_end.mp4"
-    run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(tmp / "end.png"), "-vf",
-         f"fade=t=in:st=0:d=0.3,fade=t=out:st={dur-0.4:.3f}:d=0.4,format=yuv420p", "-r", str(FPS),
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", str(seg)])
-    segs.append(seg)
-    (tmp / "list.txt").write_text("".join(f"file '{s}'\n" for s in segs))
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-i", str(tmp / "mix.wav"),
-         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)])
-    # cover frame for checks
+    enc.stdin.close()
+    if enc.wait() != 0:
+        raise SystemExit("ffmpeg failed")
     run(["ffmpeg", "-y", "-ss", "1.5", "-i", str(out_path), "-frames:v", "1", str(pathlib.Path(out_path).with_suffix(".jpg"))])
     print("wrote", out_path, f"{os.path.getsize(out_path)/1e6:.1f} MB, {total:.1f}s")
     return total
