@@ -1,0 +1,43 @@
+{
+ "slug": "omar-covers-his-sneeze",
+ "title": "Achoo! Where should Omar's sneeze go?",
+ "manner": "Covering a sneeze or cough",
+ "scenes": [
+  {"bg": "classroom",
+   "chars": [{"id": "omar", "x": 0.3, "expr": "happy", "pose": "down"}, {"id": "lina", "x": 0.7, "expr": "big_smile", "pose": "open", "flip": true}],
+   "props": [{"id": "crayons", "x": 0.5, "y": 0.77, "scale": 1.1}],
+   "lines": [{"who": "narrator", "text": "Ah... ah... achoo! Where should a sneeze go? Let's find out with Omar!"},
+             {"who": "lina", "text": "Omar, let's draw a big snowman together!"}]},
+  {"bg": "classroom",
+   "chars": [{"id": "omar", "x": 0.3, "expr": "surprised", "pose": "hands_up"}, {"id": "lina", "x": 0.7, "expr": "upset", "pose": "down", "flip": true}],
+   "props": [{"id": "crayons", "x": 0.5, "y": 0.78}],
+   "lines": [{"who": "narrator", "text": "But Omar's nose tickled. Ah... ah... achoo! The sneeze flew right across the table."},
+             {"who": "lina", "text": "Oh no, Omar! You sneezed all over our snowman!"}]},
+  {"bg": "classroom",
+   "chars": [{"id": "omar", "x": 0.45, "expr": "thinking", "pose": "down"}],
+   "lines": [{"who": "narrator", "text": "Omar felt bad. Sneezes carry tiny germs that can make friends sick."},
+             {"who": "narrator", "text": "He thought: how would I feel if someone sneezed on me?"}]},
+  {"bg": "classroom",
+   "chars": [{"id": "omar", "x": 0.32, "expr": "shy", "pose": "down"}, {"id": "ms_sara", "x": 0.68, "expr": "happy", "pose": "open", "flip": true}],
+   "lines": [{"who": "ms_sara", "text": "When a sneeze is coming, catch it in your elbow, like this. Then wash your hands."},
+             {"who": "omar", "text": "In my elbow. I can do that!"}]},
+  {"bg": "classroom",
+   "chars": [{"id": "omar", "x": 0.3, "expr": "happy", "pose": "cover"}, {"id": "lina", "x": 0.7, "expr": "surprised", "pose": "down", "flip": true}],
+   "props": [{"id": "crayons", "x": 0.5, "y": 0.78}],
+   "lines": [{"who": "narrator", "text": "Soon his nose tickled again. Ah... ah... achoo! Right into his elbow."},
+             {"who": "omar", "text": "Excuse me, Lina. Sorry about before."}]},
+  {"bg": "classroom",
+   "chars": [{"id": "omar", "x": 0.3, "expr": "big_smile", "pose": "hands_up"}, {"id": "lina", "x": 0.7, "expr": "big_smile", "pose": "hands_up", "flip": true}],
+   "props": [{"id": "crayons", "x": 0.5, "y": 0.77, "scale": 1.3}],
+   "sparkle": true,
+   "lines": [{"who": "lina", "text": "Bless you, Omar! Great catch!"},
+             {"who": "omar", "text": "Thank you!"},
+             {"who": "narrator", "text": "Cover your sneeze with your elbow, and you keep your friends safe and happy."}]}
+ ],
+ "chant": ["Achoo in my elbow!", "Excuse me", "Bless you"],
+ "youtube": {
+  "title": "Omar Covers His Sneeze | Good Manners Story for Kids #shorts",
+  "description": "Omar sneezes all over the snowman drawing he is making with Lina. Then his teacher shows him a better way: catch the sneeze in your elbow and wash your hands. A gentle 1-minute story that teaches kids to cover sneezes and coughs to keep friends healthy.\n\nSay it with Omar: \"Achoo in my elbow!\", \"Excuse me\" and \"Bless you\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": ["good manners for kids", "cover your sneeze", "sneeze into your elbow", "healthy habits for kids", "kids stories", "manners story", "germs for kids", "preschool learning", "kids shorts", "social skills for kids", "storytime"]
+ }
+}
