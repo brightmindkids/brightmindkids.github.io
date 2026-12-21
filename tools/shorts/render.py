@@ -40,7 +40,7 @@ VOICES = {  # who -> (kokoro voice, speed, pitch factor)
 }
 NAMES = {"sami": "Sami", "lina": "Lina", "jad": "Jad", "omar": "Omar", "mama": "Mama", "baba": "Baba",
          "teta": "Teta", "ms_sara": "Ms. Sara"}
-NAME_COL = {"sami": "#E0943A", "lina": "#E8604C", "jad": "#3C8D5A", "omar": "#236A78", "mama": "#2F8F9D",
+NAME_COL = {"sami": "#2E86DE", "lina": "#E8604C", "jad": "#3C8D5A", "omar": "#236A78", "mama": "#2F8F9D",
             "baba": "#3C6FB0", "teta": "#8A5FB0", "ms_sara": "#6A5ACD"}
 MODEL_URLS = {
     "kokoro-v1.0.int8.onnx": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx",
@@ -183,28 +183,47 @@ def endcard_html(words):
 
 ANIM_JS = r"""
 function q(id){ return document.getElementById(id); }
+function ease(k){ k = Math.max(0, Math.min(1, k)); return k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2; }
 window.frame = function(t, f){
   const D = window.ANIM;
   const dur = D.dur;
   const cam = q('cam');
-  const z = 1 + 0.05 * Math.min(1, t / dur);
-  cam.style.transform = `scale(${z})`;
-  const fade = Math.min(1, t / 0.22, Math.max(0, (dur - t)) / 0.22);
-  q('fade').style.opacity = (1 - fade).toFixed(3);
+  const p = Math.min(1, t / Math.max(dur, 0.01));
+  const dir = D.dir || 1;
+  const z = dir > 0 ? 1.05 + 0.06 * ease(p) : 1.11 - 0.06 * ease(p);
+  const pan = dir * 16 * (ease(p) - 0.5);
+  const shake = D.bg === 'bus' ? Math.sin(t * 19) * 2.2 + Math.sin(t * 7.3) * 1.4 : 0;
+  cam.style.transform = `translate(${pan.toFixed(2)}px, ${shake.toFixed(2)}px) scale(${z.toFixed(4)})`;
+  const bgl = q('bgl'); if (bgl) bgl.setAttribute('transform', `translate(${(-pan * 0.7).toFixed(2)},0)`);
+  if (D.iris) {
+    const k = ease(t / 0.5);
+    cam.style.clipPath = k >= 1 ? 'none' : `circle(${(k * 1500).toFixed(0)}px at 540px 1100px)`;
+    q('fade').style.opacity = (1 - Math.min(1, Math.max(0, dur - t) / 0.2)).toFixed(3);
+    document.body.style.background = '#FFF8EC';
+  } else {
+    const fade = Math.min(1, t / 0.22, Math.max(0, (dur - t)) / 0.22);
+    q('fade').style.opacity = (1 - fade).toFixed(3);
+  }
   D.chars.forEach((c, i) => {
     const ph = i * 1.7 + 0.4;
     const lv = c.lv[f] || 0;
     const talking = lv > 0 || (c.lv[f-2] || 0) > 0 || (c.lv[f+2] || 0) > 0;
     const bob = Math.sin(2 * Math.PI * t / 1.7 + ph) * 4;
-    const up = q(c.pid + '_up'); if (up) up.setAttribute('transform', `translate(0,${bob.toFixed(2)})`);
+    const br = Math.sin(2 * Math.PI * t / 2.6 + ph);
+    const up = q(c.pid + '_up'); if (up) up.setAttribute('transform', `translate(0,${bob.toFixed(2)}) scale(${(1 + 0.006 * br).toFixed(4)},${(1 + 0.016 * br).toFixed(4)})`);
     const nk = c.rig.neck;
     let tilt = Math.sin(t * 0.9 + ph) * 2.2;
     if (talking) tilt += Math.sin(t * 8.5 + ph) * 3;
+    if (c.expr === 'thinking') tilt += 6;
     const hd = q(c.pid + '_head'); if (hd) hd.setAttribute('transform', `rotate(${tilt.toFixed(2)} ${nk[0]} ${nk[1]})`);
     const closed = ['shy','big_smile','proud','cry'].includes(c.expr);
     const ey = c.rig.eyeY;
     const blink = !closed && ((t + ph * 0.8) % 3.3) < 0.12;
     const eyes = q(c.pid + '_eyes'); if (eyes) eyes.setAttribute('transform', blink ? `translate(0,${ey}) scale(1,0.12) translate(0,${-ey})` : '');
+    if (eyes) {
+      const look = c.expr === 'thinking' ? [-3, -6] : [4 + 2 * Math.sin(Math.floor(t / 1.4 + ph) * 2.1), Math.sin(Math.floor(t / 1.9 + ph) * 1.7) * 2];
+      eyes.querySelectorAll('.pup').forEach(e => e.setAttribute('transform', `translate(${look[0].toFixed(1)},${look[1].toFixed(1)})`));
+    }
     const mc = q(c.pid + '_mc'), m1 = q(c.pid + '_mo1'), m2 = q(c.pid + '_mo2');
     if (mc && m1 && m2) { mc.style.display = lv ? 'none' : ''; m1.style.display = lv === 1 ? '' : 'none'; m2.style.display = lv === 2 ? '' : 'none'; }
     const sL = c.rig.shoulderL, sR = c.rig.shoulderR;
@@ -215,14 +234,64 @@ window.frame = function(t, f){
     if (talking && (c.pose === 'down' || c.pose === 'hold')) aR += Math.sin(t * 5) * 7;
     const al = q(c.pid + '_al'); if (al) al.setAttribute('transform', `rotate(${aL.toFixed(2)} ${sL[0]} ${sL[1]})`);
     const ar = q(c.pid + '_ar'); if (ar) ar.setAttribute('transform', `rotate(${aR.toFixed(2)} ${sR[0]} ${sR[1]})`);
-    let hop = 0;
+    let hop = 0, wx = 0;
     if (c.pose === 'hands_up') hop = -Math.abs(Math.sin(t * 5.2 + ph)) * 26;
     if (c.expr === 'surprised' && t < 0.5) hop = -Math.sin(t / 0.5 * Math.PI) * 30;
+    if (c.enter) {
+      const tw = 0.9, k = Math.min(1, t / tw);
+      wx = c.enter * 460 * (1 - ease(k));
+      if (k < 1) hop -= Math.abs(Math.sin(t * 13)) * 22 * (1 - k * 0.6);
+    }
+    if (c.pose === 'down' && c.expr === 'sad') hop += 6;
     const hp = q(c.pid + '_hop'); if (hp) hp.setAttribute('transform', `translate(0,${hop.toFixed(1)})`);
+    const wk = q(c.pid + '_walk'); if (wk) wk.setAttribute('transform', `translate(${wx.toFixed(1)},0)`);
   });
   document.querySelectorAll('.twinkle').forEach((g, i) => {
     const s = parseFloat(g.dataset.s) * (1 + 0.18 * Math.sin(t * 4 + i));
     g.setAttribute('transform', `translate(${g.dataset.x},${parseFloat(g.dataset.y) - 10 * Math.sin(t * 2 + i)}) rotate(${10 * Math.sin(t * 3 + i)}) scale(${s.toFixed(3)})`);
+  });
+  const T = t + (D.t0 || 0);
+  document.querySelectorAll('.drift').forEach(g => {
+    const v = +g.dataset.v, span = +g.dataset.span, base = g.dataset.base !== undefined ? +g.dataset.base : -260;
+    const x = base + ((((+g.dataset.x0 - base) + v * T) % span) + span) % span;
+    const bob = g.dataset.bob ? Math.sin(T * 2.2 + +g.dataset.x0) * +g.dataset.bob : 0;
+    g.setAttribute('transform', `translate(${x.toFixed(1)},${bob.toFixed(1)})`);
+  });
+  document.querySelectorAll('.flap').forEach((g, i) => g.setAttribute('transform', `scale(1,${(0.35 + 0.65 * Math.abs(Math.sin(T * 9 + i))).toFixed(3)})`));
+  document.querySelectorAll('.fly').forEach((g, i) => {
+    const sp = +g.dataset.sp, r = +g.dataset.r;
+    const x = +g.dataset.cx + Math.sin(T * sp + i) * r * 1.4, y = +g.dataset.cy + Math.sin(T * sp * 2.1 + i * 2) * r * 0.5 - Math.abs(Math.sin(T * 6 + i)) * 10;
+    g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(Math.cos(T * sp + i) * 18).toFixed(1)})`);
+    const w = g.querySelector('.wing'); if (w) w.setAttribute('transform', `scale(${(0.25 + 0.75 * Math.abs(Math.sin(T * 14 + i))).toFixed(3)},1)`);
+  });
+  document.querySelectorAll('.spin').forEach(g => g.setAttribute('transform', `rotate(${(T * +g.dataset.sp).toFixed(2)})`));
+  document.querySelectorAll('.pulse').forEach((g, i) => {
+    const s = 1 + +g.dataset.a * Math.sin(T * +g.dataset.sp * 2 + i);
+    const bb = g.getBBox(); const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+    g.setAttribute('transform', `translate(${cx},${cy}) scale(${s.toFixed(4)}) translate(${-cx},${-cy})`);
+  });
+  document.querySelectorAll('.sway, .swing').forEach((g, i) => {
+    const a = +g.dataset.a * Math.sin(T * +g.dataset.sp * 2 + i * 1.3);
+    g.setAttribute('transform', `rotate(${a.toFixed(2)} ${g.dataset.px} ${g.dataset.py})`);
+  });
+  document.querySelectorAll('.mote').forEach(m => {
+    const h = +m.dataset.h, sp = +m.dataset.sp, ph = +m.dataset.ph;
+    const k = ((T * sp / h) + ph / 6.28) % 1;
+    m.setAttribute('cx', (+m.dataset.x + Math.sin(T * 0.8 + ph) * 26).toFixed(1));
+    m.setAttribute('cy', (+m.dataset.y + h * (1 - k) - h / 2).toFixed(1));
+    m.setAttribute('opacity', (0.55 * Math.sin(k * Math.PI)).toFixed(3));
+  });
+  document.querySelectorAll('.steam').forEach(m => {
+    const k = ((T * 0.45) + +m.dataset.ph / 3) % 1;
+    m.setAttribute('cx', (+m.dataset.x + Math.sin(k * 9 + +m.dataset.ph) * 14).toFixed(1));
+    m.setAttribute('cy', (+m.dataset.y - k * 220).toFixed(1));
+    m.setAttribute('r', (12 + k * 26).toFixed(1));
+    m.setAttribute('opacity', (0.7 * Math.sin(k * Math.PI)).toFixed(3));
+  });
+  document.querySelectorAll('.tw').forEach(m => m.setAttribute('opacity', (0.45 + 0.55 * Math.abs(Math.sin(T * 1.7 + +m.dataset.ph))).toFixed(3)));
+  document.querySelectorAll('.scroll').forEach(g => {
+    const len = +g.dataset.len, x = +g.dataset.x - ((T * +g.dataset.v) % len);
+    g.setAttribute('transform', `translate(${x.toFixed(1)},0)`);
   });
   document.querySelectorAll('.cap').forEach(el => {
     const a = parseFloat(el.dataset.a), b = parseFloat(el.dataset.b);
@@ -252,13 +321,13 @@ def _caption_block(text, who):
     return inner.replace('<div style="position:absolute;left:0;top:0;width:1080px;height:1920px">', "", 1).rsplit("</div>", 1)[0]
 
 
-def scene_page(sc, caps, story, dur, chars):
+def scene_page(sc, caps, story, dur, chars, extra=None):
     caps_html = "".join(f'<div class="cap" data-a="{a:.3f}" data-b="{b_:.3f}" style="display:none;position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 85%">{_caption_block(text, who)}</div>'
                         for k, a, b_, who, text in caps)
     banner = ""
     if story:
         banner = f'<div id="banner" style="position:absolute;left:0;top:0;width:1080px;height:600px;transform-origin:50% 20%">{banner_html(story["title"], story.get("manner", "Good manners"))}</div>'
-    data = json.dumps({"dur": dur, "chars": chars})
+    data = json.dumps(dict({"dur": dur, "chars": chars, "bg": sc.get("bg")}, **(extra or {})))
     return ("<!doctype html><html><head>" + font_css() + "</head><body style='width:1080px;height:1920px;overflow:hidden;position:relative'>"
             f"<div id='cam' style='position:absolute;inset:0;transform-origin:50% 62%'>{kit.scene_svg(sc, animate=True)}</div>"
             f"{caps_html}{banner}<div id='fade' style='position:absolute;inset:0;background:#FFF8EC;opacity:1'></div>"
@@ -418,9 +487,13 @@ def render(story_path, out_path):
         for si, sc in enumerate(story["scenes"]):
             s0, s1 = scene_spans[si]
             caps = [(k, st - s0 - 0.08, en - s0 + 0.25, who, text) for k, (tsi, st, en, who, text, wav) in enumerate(timeline) if tsi == si and text]
+            prev_ids = {c["id"] for c in story["scenes"][si - 1].get("chars", [])} if si > 0 else set()
             chars = [{"pid": f"c{ci}", "pose": ch.get("pose", "down"), "expr": ch.get("expr", "happy"), "rig": kit.rig(ch["id"]),
-                      "lv": levels[(si, ci)]} for ci, ch in enumerate(sc.get("chars", []))]
-            page.set_content(scene_page(sc, caps, story if si == 0 else None, s1 - s0, chars))
+                      "lv": levels[(si, ci)],
+                      "enter": 0 if ch["id"] in prev_ids else (1 if ch.get("x", 0.5) >= 0.5 else -1)}
+                     for ci, ch in enumerate(sc.get("chars", []))]
+            extra = {"dir": 1 if si % 2 == 0 else -1, "iris": si > 0, "t0": s0}
+            page.set_content(scene_page(sc, caps, story if si == 0 else None, s1 - s0, chars, extra))
             if os.environ.get("SHORTS_DEBUG"):
                 print("page", si, [(c["pid"], sum(1 for v in c["lv"] if v)) for c in chars],
                       page.evaluate("window.ANIM.chars.map(c => [c.pid, c.lv.filter(v => v > 0).length])"))

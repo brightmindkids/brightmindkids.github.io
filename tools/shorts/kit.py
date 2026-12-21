@@ -29,10 +29,10 @@ INK = "#2B2B3A"
 
 CAST = {
     # kind: child / adult / toddler. hair: style name. outfit colours.
-    "sami":    dict(kind="child", skin="#C68B59", hair="short", hair_c="#2B1B12", top=YELLOW, bottom=NAVY, shoe="#E8604C"),
+    "sami":    dict(kind="child", skin="#C68B59", hair="messy", hair_c="#6B3E1F", top="#2E86DE", bottom="#F2B632", shoe="#E8473C", shorts=True, socks=True),
     "lina":    dict(kind="child", skin="#C68B59", hair="puffs", hair_c="#2B1B12", top=CORAL, bottom=CORAL, shoe=NAVY, dress=True, scale=0.92),
     "jad":     dict(kind="toddler", skin="#C68B59", hair="tuft", hair_c="#2B1B12", top="#7BC4A8", bottom=NAVY, shoe=YELLOW),
-    "omar":    dict(kind="child", skin="#E2B48C", hair="curly", hair_c="#6B3E1F", top=TEAL, bottom="#3D4A6B", shoe="#FFFFFF"),
+    "omar":    dict(kind="child", skin="#E2B48C", hair="curly", hair_c="#5A3418", top="#E0453A", bottom="#3D4A6B", shoe="#FFFFFF", hoodie=True),
     "mama":    dict(kind="adult", skin="#C68B59", hair="scarf", hair_c="#2F8F9D", top="#F4D9A6", bottom="#F4D9A6", shoe=NAVY, dress=True),
     "baba":    dict(kind="adult", skin="#B87A4B", hair="short", hair_c="#1E140E", top="#3C6FB0", bottom="#3B3B4F", shoe="#2B2B3A", beard=True),
     "teta":    dict(kind="adult", skin="#C99470", hair="scarf", hair_c="#FFFFFF", top="#A77BC8", bottom="#A77BC8", shoe="#6B5B7B", dress=True, glasses=True, scale=0.93),
@@ -58,20 +58,26 @@ def _eyes(expr, ex=30, ey=-6):
             out.append(f'<path d="M{s*ex-12},{ey-2} q12,10 24,0" stroke="{INK}" stroke-width="6" fill="none" stroke-linecap="round"/>')
             out.append(f'<path d="M{s*ex+(-4 if s<0 else 4)},{ey+10} q-7,18 0,26 q7,-8 0,-26z" fill="#7CC7F0"/>')
     else:
-        r = 11 if expr == "surprised" else 9
+        ry = 25 if expr == "surprised" else 21
         dy = -6 if expr == "thinking" else 0
         for s in (-1, 1):
-            out.append(f'<ellipse cx="{s*ex}" cy="{ey}" rx="{r}" ry="{r+3}" fill="{INK}"/>')
-            out.append(f'<circle cx="{s*ex+3}" cy="{ey-4+dy}" r="3.4" fill="#fff"/>')
+            cx = s * (ex + 2)
+            out.append(f'<ellipse cx="{cx}" cy="{ey}" rx="18" ry="{ry}" fill="#FFFFFF" stroke="#00000022" stroke-width="2"/>')
+            out.append(f'<g class="pup"><circle cx="{cx}" cy="{ey+2+dy}" r="13.5" fill="#6B3E1F"/>'
+                       f'<circle cx="{cx}" cy="{ey+2+dy}" r="13.5" fill="url(#irisShade)"/>'
+                       f'<circle cx="{cx}" cy="{ey+2+dy}" r="7.5" fill="#1A0F0A"/>'
+                       f'<circle cx="{cx+5}" cy="{ey-4+dy}" r="5" fill="#fff"/>'
+                       f'<circle cx="{cx-5}" cy="{ey+8+dy}" r="2.4" fill="#fff" opacity=".85"/></g>')
+            out.append(f'<path d="M{cx-17},{ey-8} q17,-{ry} 34,0" stroke="{INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>')
     # brows
     bro = {"sad": (8, -8), "cry": (8, -8), "upset": (-9, 9), "surprised": (0, 0), "thinking": (0, 0)}
     if expr in bro:
         a, b = bro[expr]
-        lift = -12 if expr == "surprised" else (-6 if expr == "thinking" else 0)
+        lift = -22 if expr == "surprised" else (-6 if expr == "thinking" else 0)
         for s in (-1, 1):
             x1, x2 = s*ex - 14, s*ex + 14
-            y1 = ey - 26 + lift + (a if s < 0 else b)
-            y2 = ey - 26 + lift + (b if s < 0 else a)
+            y1 = ey - 34 + lift + (a if s < 0 else b)
+            y2 = ey - 34 + lift + (b if s < 0 else a)
             out.append(f'<path d="M{x1},{y1} L{x2},{y2}" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>')
     return "".join(out)
 
@@ -108,6 +114,16 @@ def _hair_back(c, r):
 def _hair_front(c, r):
     h = c["hair"]
     col = c["hair_c"]
+    if h == "messy":
+        hi, dk = "#A8703F", "#4E2C14"
+        mass = ("M-88,0 C-100,-84 -50,-122 0,-118 C50,-122 100,-84 88,0 Q80,-20 72,-34 Q62,-16 50,-26 Q44,-50 30,-42 "
+                "Q22,-28 8,-38 Q0,-58 -12,-40 Q-24,-26 -34,-44 Q-44,-60 -54,-30 Q-64,-16 -74,-34 Q-82,-20 -88,0Z")
+        tufts = ("M-46,-106 q-24,-6 -36,-30 q26,4 46,16z M-8,-114 q0,-26 16,-40 q6,24 -2,42z M36,-108 q18,-18 44,-20 q-10,20 -34,32z "
+                 "M-84,-36 q-24,-2 -32,-22 q22,0 34,8z M84,-40 q22,-6 32,-26 q-22,2 -36,12z")
+        return (f'<path d="{tufts}" fill="{col}"/><path d="{mass}" fill="{col}"/>'
+                f'<path d="M-60,-40 q-6,-30 10,-52 M-20,-46 q-4,-34 12,-56 M24,-48 q2,-30 22,-46 M58,-38 q6,-24 -2,-46" stroke="{dk}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>'
+                f'<path d="M-52,-86 q30,-24 68,-18" stroke="{hi}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".85"/>'
+                f'<path d="M26,-94 q16,-4 30,8" stroke="{hi}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>')
     if h == "short":
         return f'<path d="M{-r+2},-8 C{-r-4},{-r-22} {r+4},{-r-22} {r-2},-8 C{r-20},{-r+18} {-r+30},{-r+6} {-r+2},-8Z" fill="{col}"/>'
     if h == "curly":
@@ -115,7 +131,8 @@ def _hair_front(c, r):
                         [(-r+14, -r+40), (-r+40, -r+10), (-8, -r), (28, -r+4), (r-22, -r+24), (r-6, -r+52)])
         return bumps
     if h == "puffs":
-        return f'<path d="M{-r+4},-10 C{-r},{-r-14} {r},{-r-14} {r-4},-10 C{r-24},{-r+24} {-r+24},{-r+24} {-r+4},-10Z" fill="{col}"/>'
+        return (f'<path d="M{-r+2},-4 C{-r-12},{-r-36} {r+12},{-r-36} {r-2},-4 C{r-22},{-r+34} {-r+22},{-r+34} {-r+2},-4Z" fill="{col}"/>'
+                f'<path d="M{-r+26},{-r+16} q{r-26},-22 {2*r-52},0" stroke="#5A3A2A" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>')
     if h == "bun":
         return f'<path d="M{-r+2},-2 C{-r-6},{-r-18} {r+6},{-r-18} {r-2},-2 C{r-14},{-r+28} {-r+14},{-r+28} {-r+2},-2Z" fill="{col}"/>'
     if h == "tuft":
@@ -135,7 +152,9 @@ def _arm(x0, y0, angle, length, sleeve, skin, w=34, bend=None):
     xm, ym = x0 + math.sin(a) * length * 0.45, y0 + math.cos(a) * length * 0.45
     return (f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{skin}" stroke-width="{w}" stroke-linecap="round"/>'
             f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{xm:.1f}" y2="{ym:.1f}" stroke="{sleeve}" stroke-width="{w+8}" stroke-linecap="round"/>'
-            f'<circle cx="{x1:.1f}" cy="{y1:.1f}" r="{w*0.62:.1f}" fill="{skin}"/>')
+            f'<circle cx="{x1:.1f}" cy="{y1:.1f}" r="{w*0.62:.1f}" fill="{skin}"/>'
+            f'<line x1="{x0-4:.1f}" y1="{y0:.1f}" x2="{x1-4:.1f}" y2="{y1:.1f}" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="{w*0.3:.0f}" stroke-linecap="round"/>'
+            f'<circle cx="{x1-4:.1f}" cy="{y1-4:.1f}" r="{w*0.22:.1f}" fill="#FFFFFF" opacity=".18"/>')
 
 
 POSES = {  # (left arm angle, right arm angle), measured from straight down; left uses negative = outwards
@@ -164,14 +183,29 @@ def character_svg(cid, expr="happy", pose="down", pid=None):
     legs, up = [], []
     for s_ in (-1, 1):
         lx = s_ * tw * 0.22
-        legs.append(f'<rect x="{lx-17}" y="{-leg-6}" width="34" height="{leg}" rx="16" fill="{skin if c.get("dress") else c["bottom"]}"/>')
-        legs.append(f'<ellipse cx="{lx + s_*8}" cy="-8" rx="30" ry="16" fill="{c["shoe"]}"/>')
+        bare = c.get("dress") or c.get("shorts")
+        legs.append(f'<rect x="{lx-17}" y="{-leg-6}" width="34" height="{leg}" rx="16" fill="{skin if bare else c["bottom"]}"/>')
+        if c.get("socks"):
+            legs.append(f'<rect x="{lx-18}" y="-46" width="36" height="34" rx="8" fill="#FFFFFF"/><rect x="{lx-18}" y="-46" width="36" height="7" rx="3" fill="#E6E9F0"/>')
+        legs.append(f'<rect x="{lx-17}" y="{-leg-6}" width="34" height="{leg}" rx="16" fill="url(#limbShade)"/>')
+        sx = lx + s_ * 8
+        legs.append(f'<path d="M{sx-30},-8 C{sx-30},-30 {sx+24},-34 {sx+32},-10 L{sx+32},-2 L{sx-30},-2Z" fill="{c["shoe"]}"/>'
+                    f'<rect x="{sx-32}" y="-10" width="66" height="12" rx="6" fill="#FFFFFF"/>'
+                    f'<path d="M{sx-8},-26 l14,4 M{sx-12},-19 l16,4" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>'
+                    f'<ellipse cx="{sx-10}" cy="-24" rx="12" ry="5" fill="#FFFFFF" opacity=".25"/>')
     if c.get("dress"):
         bot = tb + (40 if c["kind"] == "adult" else 22)
-        up.append(f'<path d="M{-tw/2+8},{tt+10} Q0,{tt-18} {tw/2-8},{tt+10} L{tw/2+34},{bot} Q0,{bot+18} {-tw/2-34},{bot} Z" fill="{c["top"]}"/>')
+        up.append(f'<path d="M{-tw/2+8},{tt+10} Q0,{tt-18} {tw/2-8},{tt+10} L{tw/2+34},{bot} Q0,{bot+18} {-tw/2-34},{bot} Z" fill="{c["top"]}"/>'
+                  f'<path d="M{-tw/2+8},{tt+10} Q0,{tt-18} {tw/2-8},{tt+10} L{tw/2+34},{bot} Q0,{bot+18} {-tw/2-34},{bot} Z" fill="url(#bodyShade)"/>')
     else:
-        legs.append(f'<rect x="{-tw/2+18}" y="{tb-20}" width="{tw-36}" height="44" rx="14" fill="{c["bottom"]}"/>')
-        up.append(f'<rect x="{-tw/2}" y="{tt}" width="{tw}" height="{tb-tt}" rx="{tw*0.32}" fill="{c["top"]}"/>')
+        if c.get("shorts"):
+            legs.append(f'<path d="M{-tw/2+10},{tb-24} H{tw/2-10} L{tw/2-2},{tb+62} H6 L0,{tb+30} L-6,{tb+62} H{-tw/2+2}Z" fill="{c["bottom"]}"/>'
+                        f'<path d="M{-tw/2+10},{tb-24} H{tw/2-10} L{tw/2-2},{tb+62} H6 L0,{tb+30} L-6,{tb+62} H{-tw/2+2}Z" fill="url(#bodyShade)"/>'
+                        f'<path d="M{-tw/2+4},{tb+54} H-8 M8,{tb+54} H{tw/2-4}" stroke="#00000022" stroke-width="5"/>')
+        else:
+            legs.append(f'<rect x="{-tw/2+18}" y="{tb-20}" width="{tw-36}" height="44" rx="14" fill="{c["bottom"]}"/>')
+        up.append(f'<rect x="{-tw/2}" y="{tt}" width="{tw}" height="{tb-tt}" rx="{tw*0.32}" fill="{c["top"]}"/>'
+                  f'<rect x="{-tw/2}" y="{tt}" width="{tw}" height="{tb-tt}" rx="{tw*0.32}" fill="url(#bodyShade)"/>')
     la, ra = POSES.get(pose, POSES["down"])
     sy = tt + 30
     al = arm
@@ -185,10 +219,18 @@ def character_svg(cid, expr="happy", pose="down", pid=None):
         up.append(f'<g{i("al")}>{_arm(-tw/2 + 12, sy, la, al, c["top"], skin)}</g>')
         up.append(f'<g{i("ar")}>{_arm(tw/2 - 12, sy, ra, al, c["top"], skin)}</g>')
     up.append(f'<rect x="-16" y="{tt-26}" width="32" height="34" rx="10" fill="{skin}"/>')
+    if not c.get("dress"):
+        up.append(f'<path d="M-30,{tt+2} Q0,{tt+30} 30,{tt+2}" stroke="#00000030" stroke-width="7" fill="none" stroke-linecap="round"/>')
+    if c.get("hoodie"):
+        up.append(f'<path d="M-14,{tt+14} v46 M14,{tt+14} v46" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>'
+                  f'<circle cx="-14" cy="{tt+62}" r="5" fill="#FFFFFF"/><circle cx="14" cy="{tt+62}" r="5" fill="#FFFFFF"/>'
+                  f'<rect x="{-tw/2+26}" y="{tb-64}" width="{tw-52}" height="40" rx="12" fill="#00000018"/>')
     blush = 0.75 if expr in ("shy", "big_smile", "proud") else 0.45
     head = [_hair_back(c, hr),
             f'<circle cx="{-hr+2}" cy="8" r="16" fill="{skin}"/><circle cx="{hr-2}" cy="8" r="16" fill="{skin}"/>',
             f'<circle cx="0" cy="0" r="{hr}" fill="{skin}"/>',
+            f'<circle cx="0" cy="0" r="{hr}" fill="url(#headShade)"/>',
+            f'<circle cx="0" cy="0" r="{hr}" fill="url(#headLight)"/>',
             _hair_front(c, hr),
             f'<ellipse cx="-46" cy="22" rx="14" ry="9" fill="#F28B82" opacity="{blush}"/>',
             f'<ellipse cx="46" cy="22" rx="14" ry="9" fill="#F28B82" opacity="{blush}"/>',
@@ -197,10 +239,15 @@ def character_svg(cid, expr="happy", pose="down", pid=None):
         head.append(f'<g stroke="{INK}" stroke-width="4" fill="none"><circle cx="-30" cy="-6" r="20"/><circle cx="30" cy="-6" r="20"/><path d="M-10,-8 q10,-6 20,0"/></g>')
     if c.get("beard"):
         head.append(f'<path d="M{-hr+10},22 C{-hr+16},{hr+8} {hr-16},{hr+8} {hr-10},22 C{hr-26},{62} {-hr+26},{62} {-hr+10},22Z" fill="{c["hair_c"]}"/>')
+    head.append(f'<ellipse cx="0" cy="16" rx="11" ry="8" fill="#00000016"/><ellipse cx="-3" cy="12" rx="5" ry="3" fill="#FFFFFF" opacity=".35"/>')
+    if expr in ("happy", "big_smile", "shy", "proud"):
+        brow = "#4A2A16" if c["hair"] not in ("scarf",) else INK
+        head.append(f'<path d="M-46,-42 q14,-10 30,-4 M16,-46 q16,-6 30,4" stroke="{brow}" stroke-width="6" fill="none" stroke-linecap="round"/>')
     head.append(f'<g{i("mc")}>{_mouth(expr)}</g>')
     if pid:
         head.append(f'<g{i("mo1")} style="display:none">{_mouth_open(1)}</g><g{i("mo2")} style="display:none">{_mouth_open(2)}</g>')
-    up.append(f'<g{i("head")}><g transform="translate(0,{hy})">{"".join(head)}</g></g>')
+    k = {"child": 1.2, "toddler": 1.24, "adult": 1.06}[c["kind"]]
+    up.append(f'<g{i("head")}><g transform="translate(0,{hy - (k - 1) * hr * 0.85:.1f}) scale({k})">{"".join(head)}</g></g>')
     if pose == "cover":
         up.append(f'<circle cx="-14" cy="{hy+34}" r="22" fill="{skin}"/><circle cx="14" cy="{hy+34}" r="22" fill="{skin}"/>')
     return "".join(legs) + f'<g{i("up")}>{"".join(up)}</g>'
@@ -220,10 +267,11 @@ def place_character(ch, pid=None):
     y = ch.get("y", GROUND / H) * H
     s = ch.get("scale", 1.0) * c.get("scale", 1.0) * 1.38
     fx = -1 if ch.get("flip") else 1
-    shadow = f'<ellipse cx="{x:.0f}" cy="{y+4:.0f}" rx="{100*s:.0f}" ry="{16*s:.0f}" fill="#00000022"/>'
+    shadow = f'<ellipse cx="{x:.0f}" cy="{y+4:.0f}" rx="{120*s:.0f}" ry="{22*s:.0f}" fill="url(#contact)"/>'
     hop = f' id="{pid}_hop"' if pid else ""
-    return (shadow + f'<g{hop}><g transform="translate({x:.0f},{y:.0f}) scale({fx*s:.3f},{s:.3f})">'
-            f'{character_svg(ch["id"], ch.get("expr", "happy"), ch.get("pose", "down"), pid)}</g></g>')
+    walk = f' id="{pid}_walk"' if pid else ""
+    return (f'<g{walk}>' + shadow + f'<g{hop}><g transform="translate({x:.0f},{y:.0f}) scale({fx*s:.3f},{s:.3f})">'
+            f'{character_svg(ch["id"], ch.get("expr", "happy"), ch.get("pose", "down"), pid)}</g></g></g>')
 
 
 # ---------------------------------------------------------------- backgrounds
@@ -297,7 +345,7 @@ def bg_bedroom():
 
 def bg_classroom():
     letters = "ABCDEF"
-    flags = "".join(f'<path d="M{80+i*160},300 l70,0 l-35,60z" fill="{c}"/><text x="{115+i*160}" y="335" font-family="Fredoka" font-weight="700" font-size="30" fill="#fff" text-anchor="middle">{letters[i]}</text>'
+    flags = "".join(f'<g class="sway" data-px="{115+i*160}" data-py="300" data-a="6" data-sp="{1.6+i*0.17:.2f}"><path d="M{80+i*160},300 l70,0 l-35,60z" fill="{c}"/><text x="{115+i*160}" y="335" font-family="Fredoka" font-weight="700" font-size="30" fill="#fff" text-anchor="middle">{letters[i]}</text></g>'
                     for i, c in enumerate([CORAL, YELLOW, TEAL, PINK, ORANGE, "#6A5ACD"]))
     return (f'<rect width="{W}" height="{H}" fill="#FFF3DC"/>'
             f'<path d="M40,290 Q540,330 1040,290" stroke="{NAVY}" stroke-width="4" fill="none"/>{flags}'
@@ -310,22 +358,24 @@ def bg_classroom():
 
 
 def bg_park():
-    trees = (f'<rect x="120" y="760" width="60" height="420" rx="20" fill="#8A5A3B"/><circle cx="150" cy="720" r="170" fill="#3C8D5A"/><circle cx="60" cy="820" r="110" fill="#4FA36B"/><circle cx="250" cy="820" r="110" fill="#4FA36B"/>')
+    trees = (f'<rect x="120" y="760" width="60" height="420" rx="20" fill="#8A5A3B"/>'
+             f'<g class="sway" data-px="150" data-py="1000" data-a="2.2" data-sp="1.1"><circle cx="150" cy="720" r="170" fill="#3C8D5A"/><circle cx="60" cy="820" r="110" fill="#4FA36B"/><circle cx="250" cy="820" r="110" fill="#4FA36B"/>'
+             f'<circle cx="110" cy="650" r="60" fill="#5DB37A" opacity=".55"/></g>')
     slide = (f'<rect x="760" y="820" width="20" height="420" fill="{NAVY}"/><rect x="900" y="820" width="20" height="420" fill="{NAVY}"/>'
              + "".join(f'<rect x="760" y="{y}" width="160" height="12" fill="{NAVY}"/>' for y in (900, 980, 1060, 1140)) +
              f'<path d="M760,830 L560,1220 l50,10 L790,860z" fill="{CORAL}"/>')
     return (f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ED8F5"/><stop offset="1" stop-color="#E6F6FD"/></linearGradient></defs>'
-            f'<rect width="{W}" height="{H}" fill="url(#sky)"/><circle cx="880" cy="300" r="90" fill="{YELLOW}"/>'
-            f'<ellipse cx="300" cy="330" rx="130" ry="44" fill="#fff"/><ellipse cx="380" cy="300" rx="90" ry="50" fill="#fff"/>'
+            f'<rect width="{W}" height="{H}" fill="url(#sky)"/>'
             f'<path d="M0,1160 Q300,1060 600,1150 T1080,1120 V{H} H0Z" fill="#9BD07A"/>{trees}{slide}'
             f'<rect x="0" y="1300" width="{W}" height="{H-1300}" fill="#7EC06A"/>'
             + "".join(f'<path d="M{x},1300 l10,-24 l10,24" fill="#6AAE58"/>' for x in range(20, W, 70)))
 
 
 def bg_garden():
-    flowers = "".join(f'<circle cx="{x}" cy="{y}" r="16" fill="{c}"/><circle cx="{x}" cy="{y}" r="6" fill="{YELLOW}"/>'
+    flowers = "".join(f'<g class="sway" data-px="{x}" data-py="{y+60}" data-a="7" data-sp="{1.4+x%3*0.3:.1f}"><path d="M{x},{y} v60" stroke="#3C8D5A" stroke-width="6"/>'
+                      f'<circle cx="{x}" cy="{y}" r="16" fill="{c}"/><circle cx="{x}" cy="{y}" r="6" fill="{YELLOW}"/></g>'
                       for x, y, c in [(80, 1250, CORAL), (180, 1290, PINK), (900, 1260, "#6A5ACD"), (1000, 1300, CORAL), (820, 1320, PINK)])
-    return (f'<rect width="{W}" height="{H}" fill="#E6F6FD"/><circle cx="200" cy="320" r="80" fill="{YELLOW}"/>'
+    return (f'<rect width="{W}" height="{H}" fill="#E6F6FD"/>'
             f'<rect x="0" y="900" width="{W}" height="300" fill="#F6E7D8"/>'
             + "".join(f'<rect x="{x}" y="880" width="40" height="340" rx="16" fill="#FFFFFF"/>' for x in range(20, W, 90)) +
             f'<rect x="0" y="960" width="{W}" height="24" fill="#FFFFFF"/><rect x="0" y="1080" width="{W}" height="24" fill="#FFFFFF"/>'
@@ -352,6 +402,132 @@ def bg_bus():
             + "".join(f'<rect x="{x}" y="980" width="260" height="300" rx="40" fill="{TEAL}"/><rect x="{x}" y="880" width="260" height="160" rx="40" fill="#2F8F9D"/>' for x in (-40, 820)) +
             f'<rect x="530" y="300" width="20" height="900" fill="#B0B6C3"/><circle cx="540" cy="300" r="22" fill="#B0B6C3"/>'
             + _floor("#C9CED8", "#B8BEC9"))
+
+
+# ---------------------------------------------------------------- living backgrounds (animated by render.py)
+
+def _cloud(x, y, s=1.0, op=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})" opacity="{op}"><ellipse cx="0" cy="20" rx="130" ry="44" fill="#fff"/>'
+            f'<ellipse cx="60" cy="-6" rx="80" ry="56" fill="#fff"/><ellipse cx="-50" cy="4" rx="64" ry="44" fill="#fff"/>'
+            f'<ellipse cx="10" cy="34" rx="120" ry="20" fill="#E3F1F8"/></g>')
+
+
+def _drift(inner, v, x0, span=W + 520):
+    return f'<g class="drift" data-v="{v}" data-x0="{x0}" data-span="{span}">{inner}</g>'
+
+
+def _bird(y, x0, v, s=1.0):
+    return (f'<g class="drift" data-v="{v}" data-x0="{x0}" data-span="{W+400}" data-bob="14"><g transform="translate(0,{y}) scale({s})">'
+            f'<g class="flap"><path d="M-26,0 q13,-16 26,0 q13,-16 26,0" stroke="{NAVY}" stroke-width="6" fill="none" stroke-linecap="round"/></g></g></g>')
+
+
+def _butterfly(cx, cy, r, sp, col):
+    return (f'<g class="fly" data-cx="{cx}" data-cy="{cy}" data-r="{r}" data-sp="{sp}">'
+            f'<g class="wing"><ellipse cx="-14" cy="-6" rx="16" ry="20" fill="{col}"/><ellipse cx="14" cy="-6" rx="16" ry="20" fill="{col}"/>'
+            f'<ellipse cx="-10" cy="14" rx="10" ry="12" fill="{col}" opacity=".8"/><ellipse cx="10" cy="14" rx="10" ry="12" fill="{col}" opacity=".8"/></g>'
+            f'<rect x="-3" y="-16" width="6" height="34" rx="3" fill="{NAVY}"/></g>')
+
+
+def _sun(x, y, r):
+    rays = "".join(f'<rect x="-8" y="{-r-58}" width="16" height="38" rx="8" fill="{YELLOW}" transform="rotate({a})"/>' for a in range(0, 360, 30))
+    return (f'<g transform="translate({x},{y})"><g class="spin" data-sp="9">{rays}</g>'
+            f'<g class="pulse" data-a="0.05" data-sp="1.6"><circle r="{r+26}" fill="{YELLOW}" opacity=".25"/><circle r="{r}" fill="{YELLOW}"/>'
+            f'<circle cx="{-r*0.3}" cy="{-r*0.3}" r="{r*0.45}" fill="#FFE08A"/></g></g>')
+
+
+def _motes(n, x0, x1, y0, y1, seed, col="#FFFFFF"):
+    import random
+    r = random.Random(seed)
+    return "".join(f'<circle class="mote" data-x="{r.randint(x0,x1)}" data-y="{r.randint(y0,y1)}" data-h="{y1-y0}" data-sp="{r.uniform(12,30):.1f}" '
+                   f'data-ph="{r.uniform(0,6.28):.2f}" r="{r.choice([4,5,6,8])}" fill="{col}" opacity=".0"/>' for _ in range(n))
+
+
+def _window_sky(x, y, w, h, cid):
+    """Clouds that drift past a window (day)."""
+    return (f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12"/></clipPath>'
+            f'<g clip-path="url(#{cid})">' + _drift(_cloud(0, y + h * 0.35, 0.55), 22, x - 120, w + 300).replace('data-x0', f'data-base="{x-150}" data-x0') +
+            _drift(_cloud(0, y + h * 0.7, 0.4, 0.9), 14, x + w * 0.4, w + 300).replace('data-x0', f'data-base="{x-150}" data-x0') + '</g>'
+            f'<rect x="{x+w/2-6}" y="{y}" width="12" height="{h}" fill="#FFFFFF"/><rect x="{x}" y="{y+h/2-6}" width="{w}" height="12" fill="#FFFFFF"/>')
+
+
+def _plant(x, y, s=1.0):
+    leaves = "".join(f'<g class="sway" data-px="0" data-py="0" data-a="{5+i}" data-sp="{1.2+i*0.25:.2f}"><path d="M0,0 Q{dx*0.4},{-60} {dx},{dy} Q{dx*0.2},{dy*0.4} 0,0Z" fill="{c}"/></g>'
+                     for i, (dx, dy, c) in enumerate([(-70, -110, "#3C8D5A"), (60, -130, "#4FA36B"), (-20, -160, "#5DB37A"), (90, -70, "#3C8D5A")]))
+    return (f'<g transform="translate({x},{y}) scale({s})">{leaves}'
+            f'<path d="M-50,0 h100 l-14,90 h-72z" fill="{CORAL}"/><rect x="-58" y="-8" width="116" height="20" rx="8" fill="#C94B39"/></g>')
+
+
+def _steam(x, y):
+    return "".join(f'<circle class="steam" data-x="{x}" data-y="{y}" data-ph="{k*0.6:.2f}" r="16" fill="#FFFFFF" opacity="0"/>' for k in range(5))
+
+
+def _scroll_strip(x, y, w, h, cid):
+    """Bus windows: houses and trees sliding past."""
+    import random
+    r = random.Random(4)
+    items = []
+    px = 0
+    while px < 2400:
+        if r.random() < 0.5:
+            items.append(f'<rect x="{px}" y="{y+h*0.45}" width="22" height="{h*0.55}" fill="#8A5A3B"/><circle cx="{px+11}" cy="{y+h*0.42}" r="{r.randint(46,62)}" fill="{r.choice(["#3C8D5A","#4FA36B"])}"/>')
+            px += r.randint(120, 170)
+        else:
+            hc = r.choice([CORAL, "#F4D9A6", "#7BC4A8", "#A77BC8"])
+            hh = r.randint(110, 170)
+            items.append(f'<rect x="{px}" y="{y+h-hh}" width="120" height="{hh}" fill="{hc}"/><path d="M{px-10},{y+h-hh} l70,-50 l70,50z" fill="{NAVY}"/>'
+                         f'<rect x="{px+40}" y="{y+h-hh+30}" width="36" height="36" fill="{SKY}"/>')
+            px += r.randint(160, 210)
+    strip = "".join(items)
+    return (f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12"/></clipPath><g clip-path="url(#{cid})">'
+            f'<g class="scroll" data-v="260" data-len="2400" data-x="{x}">{strip}<g transform="translate(2400,0)">{strip}</g></g></g>'
+            f'<rect x="{x+w/2-6}" y="{y}" width="12" height="{h}" fill="#FFFFFF"/>')
+
+
+def ambient(bg):
+    """Moving decorations drawn over the background, under the characters."""
+    if bg == "park":
+        return (_sun(880, 300, 80) + _drift(_cloud(0, 320, 1.0), 26, 120) + _drift(_cloud(0, 520, 0.7, 0.92), 16, 700)
+                + _bird(430, 300, 90) + _bird(470, 380, 90, 0.7) + _butterfly(420, 1150, 90, 0.9, PINK) + _butterfly(700, 1230, 70, 1.3, YELLOW)
+                + f'<g class="swing" data-px="420" data-py="900" data-a="14" data-sp="1.3"><path d="M390,900 v250 M450,900 v250" stroke="{NAVY}" stroke-width="6"/><rect x="376" y="1140" width="88" height="20" rx="8" fill="{ORANGE}"/></g>'
+                + f'<rect x="350" y="890" width="140" height="16" rx="8" fill="{NAVY}"/>')
+    if bg == "garden":
+        return (_sun(200, 320, 70) + _drift(_cloud(0, 400, 0.8), 20, 500) + _drift(_cloud(0, 600, 0.55, 0.9), 12, 50)
+                + _bird(520, 600, 80, 0.8) + _butterfly(300, 1180, 80, 1.0, CORAL) + _butterfly(800, 1120, 100, 0.8, "#6A5ACD")
+                + _butterfly(560, 1260, 60, 1.4, YELLOW))
+    if bg == "street":
+        return (_drift(_cloud(0, 200, 0.7), 18, 200) + _drift(_cloud(0, 280, 0.5, 0.9), 11, 800) + _bird(250, 500, 100, 0.7)
+                + _motes(10, 80, 1000, 700, 1250, 5, YELLOW))
+    if bg == "home":
+        return (_window_sky(120, 380, 320, 380, "winHome") + _plant(980, 1250, 0.9) + _motes(14, 150, 520, 420, 1300, 2)
+                + f'<g class="pulse" data-a="0.12" data-sp="1.2"><circle cx="95" cy="1010" r="120" fill="{YELLOW}" opacity=".18"/></g>')
+    if bg == "kitchen":
+        return (_window_sky(560, 300, 420, 340, "winKit") + _steam(360, 800) + _motes(10, 560, 980, 340, 1200, 3)
+                + _plant(120, 900, 0.6))
+    if bg == "classroom":
+        return (_motes(16, 120, 960, 300, 1300, 7, YELLOW) + _plant(80, 1250, 0.8))
+    if bg == "bedroom":
+        import random
+        r = random.Random(9)
+        stars = "".join(f'<path class="tw" data-ph="{r.uniform(0,6):.2f}" d="M{x},{y-9} l3,6 l6,3 l-6,3 l-3,6 l-3,-6 l-6,-3 l6,-3z" fill="#FFF1B8"/>'
+                        for x, y in [(80, 260), (220, 180), (420, 300), (330, 520), (90, 640), (480, 760), (980, 220), (760, 160), (540, 210)])
+        return (stars + f'<g class="pulse" data-a="0.10" data-sp="0.8"><circle cx="840" cy="1180" r="170" fill="#FFF1B8" opacity=".14"/></g>'
+                + f'<g class="pulse" data-a="0.06" data-sp="0.6"><circle cx="852" cy="466" r="70" fill="#FFF1B8" opacity=".18"/></g>' + _motes(8, 600, 960, 360, 760, 4, "#FFF1B8"))
+    if bg == "bus":
+        return "".join(_scroll_strip(x, 360, 280, 300, f"busW{i}") for i, x in enumerate((70, 400, 730)))
+    return ""
+
+
+SHADE_DEFS = ('<defs>'
+              '<radialGradient id="headLight" cx=".34" cy=".26" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+              '<radialGradient id="headShade" cx=".5" cy=".42" r=".62"><stop offset=".62" stop-color="#5A2A10" stop-opacity="0"/><stop offset="1" stop-color="#5A2A10" stop-opacity=".22"/></radialGradient>'
+              '<linearGradient id="bodyShade" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>'
+              '<radialGradient id="irisShade" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#C98B4B" stop-opacity=".9"/><stop offset="1" stop-color="#C98B4B" stop-opacity="0"/></radialGradient>'
+              '<radialGradient id="vign" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#1F2A4A" stop-opacity="0"/><stop offset="1" stop-color="#1F2A4A" stop-opacity=".28"/></radialGradient>'
+              '<linearGradient id="limbShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>'
+              '<radialGradient id="contact"><stop offset="0" stop-color="#1F2A4A" stop-opacity=".38"/><stop offset="1" stop-color="#1F2A4A" stop-opacity="0"/></radialGradient>'
+              '<filter id="dof" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.2"/><feColorMatrix type="saturate" values=".92"/></filter>'
+              '<linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".22"/><stop offset=".5" stop-color="#FFE7A8" stop-opacity="0"/></linearGradient>'
+              '</defs>')
 
 
 BACKGROUNDS = {"home": bg_home, "kitchen": bg_kitchen, "bedroom": bg_bedroom, "classroom": bg_classroom,
@@ -399,5 +575,7 @@ def scene_svg(scene, animate=False):
     if scene.get("sparkle"):
         sparkle = "".join(f'<g class="twinkle" data-x="{x}" data-y="{y}" data-s="{s}" transform="translate({x},{y}) scale({s})">{PROPS["star" if i % 2 else "heart"]}</g>'
                           for i, (x, y, s) in enumerate([(170, 640, .45), (910, 600, .55), (220, 980, .35), (880, 960, .4), (540, 560, .35)]))
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-            f'{bg}{props_back}{people}{props_front}{sparkle}</svg>')
+    amb = ambient(scene.get("bg", "home")) if animate else ""
+    light = (f'<rect width="{W}" height="{H}" fill="url(#warm)"/><rect width="{W}" height="{H}" fill="url(#vign)"/>') if animate else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{SHADE_DEFS}'
+            f'<g id="bgl"><g filter="url(#dof)">{bg}{amb}</g></g>{props_back}<g id="ppl">{people}</g>{props_front}{sparkle}{light}</svg>')

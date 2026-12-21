@@ -9,3 +9,7 @@ Made by a Claude scheduled task once a day, no manual steps:
    replaced every day) and prints its public link.
 4. vidIQ imports that link and publishes it to YouTube as a public Short.
 5. The run appends the story to `log.json`.
+
+Style (since 2026-12-22): storybook look with big heads and shiny eyes, rounded shading, soft-focus living backgrounds
+(drifting clouds, sun, birds, butterflies, swaying trees, steam, twinkling stars, scenery past the bus windows),
+camera push-in/pan, circle transitions, and characters who walk in, breathe and look around.
