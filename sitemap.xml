@@ -8,8 +8,6 @@
   <url><loc>https://brightmindkids.github.io/prayer.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://brightmindkids.github.io/quran.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://brightmindkids.github.io/salah.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://brightmindkids.github.io/books/little-fennec.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://brightmindkids.github.io/books/the-world-upon-the-waves.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://brightmindkids.github.io/books/yunus-and-the-giant-whale.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://brightmindkids.github.io/books/smart-tech-abcs.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://brightmindkids.github.io/books/the-midnight-lantern-hunt.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -75,4 +73,5 @@
   <url><loc>https://brightmindkids.github.io/posts/holiday-picture-books-2026.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://brightmindkids.github.io/posts/learning-to-read-vs-choosing-to-read.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://brightmindkids.github.io/posts/reading-for-fun-is-rising-again.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://brightmindkids.github.io/resources.html</loc></url>
 </urlset>
