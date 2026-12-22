@@ -73,9 +73,11 @@ body{background:#FDEDE3}
 
 @keyframes driftbg{from{background-position:0 0}to{background-position:420px 0}}
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
+@media screen{:root{--navy:#173E51;--night:#112F40;--sun:#F5CA64;--cream:#FAF7EF;--teal:#217D76;--ink:#173E51;--soft:#536675}header{background:white;color:var(--navy);border-bottom:1px solid #E5E5DC}header nav a:hover,header nav a[aria-current]{background:#E5F2ED}header nav a:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.hero{padding-top:30px}.hero .wrap{position:relative;z-index:1}.moon{opacity:.25;pointer-events:none}.gcard,.game,.panel,.tools,.tabs{box-shadow:0 8px 24px #173E510a;border:1px solid #E5E5DC}.skip-link{position:absolute;top:8px;left:16px;transform:translateY(-160%);z-index:50;padding:12px 18px;background:#173E51;color:white;border-radius:8px}.skip-link:focus{transform:none}.activity-links{background:#E5F2ED;border:1px solid #c6ded3;border-radius:24px;padding:clamp(18px,3vw,30px);margin:24px 0 36px}.activity-links h2{font-size:28px}.activity-links p{color:var(--soft)}.activity-links nav{margin:12px 0;gap:10px}.activity-links nav a{background:white;border:1px solid #c6ded3;border-radius:12px}.game{scroll-margin-top:16px}}@media screen and (max-width:600px){header nav{margin-left:0;justify-content:center;width:100%}header .logo{margin-inline:auto}header nav a{padding:8px 10px;font-size:14px}.activity-links nav a{flex:1 1 180px;justify-content:center}.moon{opacity:.12}}@media print{.skip-link,.activity-links{display:none!important}}@media(prefers-reduced-motion:reduce){.gcard{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#activity-main">Skip to activities</a>
 <header>
   <div class="wrap bar">
     <a class="logo" href="./">
@@ -103,7 +105,7 @@ body{background:#FDEDE3}
   </div>
 </section>
 
-<main class="wrap">
+<main class="wrap" id="activity-main" tabindex="-1">
   <div class="tools">
     <span class="lbl">Style:</span>
     <button id="bColour" aria-pressed="true">Colour</button>
@@ -134,7 +136,7 @@ body{background:#FDEDE3}
       </ul>
     </div>
   </div>
-</main>
+<section class="activity-links" aria-labelledby="activity-links-title"><h2 id="activity-links-title">More family adventures</h2><p>Keep learning together with free activities and our book collection.</p><nav aria-label="More family activities"><a href="games.html">Play games →</a><a href="bedtime.html">Bedtime routine →</a><a href="books.html">Explore books →</a></nav></section></main>
 
 <footer><div class="wrap">© 2026 Bright Mind Kids · Free for personal and classroom use · <a href="./">The Story Corner</a> · <a href="games.html">Kids' games</a> <span><a href="https://www.instagram.com/brightmindkidsbooks/" target="_blank" rel="noopener" style="color:#FFC94A;font-weight:800;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg>Follow us on Instagram</a></span></div></footer>
 
