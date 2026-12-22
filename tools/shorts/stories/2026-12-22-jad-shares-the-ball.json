@@ -1,0 +1,40 @@
+{
+ "slug": "jad-shares-the-ball",
+ "title": "Uh-oh! Only one ball. Who gets to play?",
+ "manner": "Sharing",
+ "scenes": [
+  {"bg": "park",
+   "chars": [{"id": "jad", "x": 0.3, "expr": "big_smile", "pose": "hold"}, {"id": "lina", "x": 0.7, "expr": "happy", "pose": "wave", "flip": true}],
+   "props": [{"id": "ball", "x": 0.5, "y": 0.77, "scale": 1.2}],
+   "lines": [{"who": "narrator", "text": "One red ball, and two friends who want to play. What should Jad do?"},
+             {"who": "lina", "text": "Jad, can I play with the ball too?"}]},
+  {"bg": "park",
+   "chars": [{"id": "jad", "x": 0.3, "expr": "upset", "pose": "hug"}, {"id": "lina", "x": 0.7, "expr": "sad", "pose": "down", "flip": true}],
+   "props": [{"id": "ball", "x": 0.45, "y": 0.77}],
+   "lines": [{"who": "jad", "text": "No! It's my ball. All mine!"},
+             {"who": "narrator", "text": "Lina sat down on the grass. She felt left out and sad."}]},
+  {"bg": "park",
+   "chars": [{"id": "jad", "x": 0.45, "expr": "thinking", "pose": "down"}],
+   "props": [{"id": "ball", "x": 0.7, "y": 0.77}],
+   "lines": [{"who": "narrator", "text": "Jad played all by himself. It was not much fun."},
+             {"who": "narrator", "text": "He thought: how would I feel if nobody shared with me?"}]},
+  {"bg": "park",
+   "chars": [{"id": "jad", "x": 0.3, "expr": "shy", "pose": "open"}, {"id": "lina", "x": 0.7, "expr": "surprised", "pose": "down", "flip": true}],
+   "props": [{"id": "ball", "x": 0.5, "y": 0.77}],
+   "lines": [{"who": "jad", "text": "Lina, do you want to play with me? We can share."},
+             {"who": "lina", "text": "Yes, please! You roll it first."}]},
+  {"bg": "park",
+   "chars": [{"id": "jad", "x": 0.3, "expr": "big_smile", "pose": "hands_up"}, {"id": "lina", "x": 0.7, "expr": "big_smile", "pose": "hands_up", "flip": true}],
+   "props": [{"id": "ball", "x": 0.5, "y": 0.76, "scale": 1.3}],
+   "sparkle": true,
+   "lines": [{"who": "lina", "text": "My turn, your turn. This is so much fun!"},
+             {"who": "jad", "text": "Sharing is better than playing alone."},
+             {"who": "narrator", "text": "When we share, everyone gets to smile."}]}
+ ],
+ "chant": ["We can share", "Your turn", "Thank you"],
+ "youtube": {
+  "title": "Jad Shares His Ball | Good Manners Story for Kids #shorts",
+  "description": "Jad has one red ball and does not want to share it with Lina. Soon he finds that playing alone is not much fun. A gentle 1-minute story that helps little ones learn to share and take turns.\n\nSay it with Jad: \"We can share\", \"Your turn\" and \"Thank you\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": ["good manners for kids", "sharing story for kids", "learning to share", "taking turns", "kids stories", "kindness for kids", "toddler sharing", "preschool learning", "social skills for kids", "storytime"]
+ }
+}
