@@ -57,9 +57,11 @@ button:focus-visible,select:focus-visible,.sura:focus-visible{outline:3px solid 
 .learned{margin-top:18px;text-align:center}
 .note{font-size:14px;color:var(--soft)}
 footer{padding:30px 0;color:var(--soft);font-size:14px}
+:root{--navy:#173E51;--night:#112F40;--sun:#F5CA64;--cream:#FAF7EF;--teal:#217D76;--soft:#536675}header{background:#fff;color:var(--navy);border-bottom:1px solid #E5E5DC}header nav a:hover,header nav a[aria-current]{background:#E5F2ED}header nav a:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.hero{padding-top:30px}.hero .wrap{position:relative;z-index:1}.hero p{max-width:min(36em,85%)}.moon{opacity:.35;pointer-events:none}.panel{border:1px solid #E5E5DC;box-shadow:0 8px 24px #173E510a}.skip-link{position:absolute;top:8px;left:16px;transform:translateY(-160%);z-index:50;padding:12px 18px;background:#173E51;color:white;border-radius:8px}.skip-link:focus{transform:none}.learning-links{background:#E5F2ED;border:1px solid #c6ded3;border-radius:24px;padding:clamp(18px,3vw,30px);margin:24px 0 36px}.learning-links h2{font-size:28px}.learning-links p{color:var(--soft)}.learning-links nav{margin:12px 0;gap:10px}.learning-links nav a{background:white;border:1px solid #c6ded3;border-radius:12px}.learning-links nav a[aria-current]{background:var(--navy);color:white}.learning-links>a{font-weight:800;color:var(--teal)}@media(max-width:600px){header nav{margin-left:0;justify-content:center;width:100%}header .logo{margin-inline:auto}header nav a{padding:8px 10px;font-size:14px}.hero p{max-width:100%}.moon{opacity:.15}.learning-links nav a{flex:1 1 180px;justify-content:center}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#learning-main">Skip to learning content</a>
 <header>
   <div class="wrap bar">
     <a class="logo" href="./">
@@ -87,13 +89,13 @@ footer{padding:30px 0;color:var(--soft);font-size:14px}
     <p>Read and listen to Al-Fatiha and the short surahs, one verse at a time. Turn on repeat to help memorise, and earn a star for every surah you learn!</p>
   </div>
 </section>
-<main class="wrap">
+<main class="wrap" id="learning-main" tabindex="-1">
   <div class="list" id="list"></div>
   <section class="panel reader" id="reader" aria-live="polite"></section>
   <div class="panel note">
     <p><b>For parents:</b> the Arabic text is the Uthmani script of the King Fahd Complex (via QuranEnc). Transliteration and the English meaning (Saheeh International) come from Tanzil.net. The recitation is by Sheikh Mishary Rashid Alafasy, played from EveryAyah.com. The translation gives the meaning only; it is not the Quran itself. Please make sure your child treats the screen respectfully while reading, and check pronunciation with a teacher.</p>
   </div>
-</main>
+<section class="learning-links" aria-labelledby="learning-links-title"><h2 id="learning-links-title">Keep learning together</h2><p>Explore another Islamic learning activity with your family.</p><nav aria-label="Islamic learning resources"><a href="quran.html" aria-current="page">Read &amp; listen to Quran</a><a href="salah.html">Learn Wudu &amp; Salah</a><a href="prayer.html">Daily prayer times</a></nav><a href="index.html#parents">Explore the Parents’ Corner →</a></section></main>
 <footer><div class="wrap">© 2026 Bright Mind Kids · <a href="./">The Story Corner</a> · <a href="prayer.html">Prayer times</a> · <a href="games.html">Kids’ games</a> <span><a href="https://www.instagram.com/brightmindkidsbooks/" target="_blank" rel="noopener" style="color:#FFC94A;font-weight:800;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg>Follow us on Instagram</a></span></div></footer>
 <script>
 (function(){
