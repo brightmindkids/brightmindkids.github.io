@@ -1,0 +1,231 @@
+{
+ "slug": "lina-tidies-toys",
+ "title": "Oh no! Where did Lina's teddy go?",
+ "manner": "Tidying up toys",
+ "scenes": [
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "surprised",
+     "pose": "hands_up"
+    },
+    {
+     "id": "baba",
+     "x": 0.72,
+     "expr": "happy",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "blocks",
+     "x": 0.2,
+     "y": 0.78
+    },
+    {
+     "id": "ball",
+     "x": 0.55,
+     "y": 0.79
+    },
+    {
+     "id": "toy_car",
+     "x": 0.82,
+     "y": 0.77
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Toys, toys everywhere! And where is Lina's teddy?"
+    },
+    {
+     "who": "lina",
+     "text": "Baba, I can't find Teddy anywhere!"
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "cry",
+     "pose": "down"
+    },
+    {
+     "id": "baba",
+     "x": 0.72,
+     "expr": "thinking",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "blocks",
+     "x": 0.45,
+     "y": 0.79
+    },
+    {
+     "id": "crayons",
+     "x": 0.6,
+     "y": 0.77
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Lina looked and looked, but the floor was too messy."
+    },
+    {
+     "who": "baba",
+     "text": "Let's think. Where do toys go after we play?"
+    },
+    {
+     "who": "narrator",
+     "text": "She felt sad, because Teddy was her very best friend."
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.45,
+     "expr": "thinking",
+     "pose": "down"
+    }
+   ],
+   "props": [
+    {
+     "id": "book",
+     "x": 0.2,
+     "y": 0.78
+    },
+    {
+     "id": "ball",
+     "x": 0.75,
+     "y": 0.77
+    }
+   ],
+   "lines": [
+    {
+     "who": "lina",
+     "text": "They go back in their home. I did not put them away."
+    },
+    {
+     "who": "narrator",
+     "text": "Lina saw that a messy room makes things hard to find."
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "happy",
+     "pose": "hold"
+    },
+    {
+     "id": "baba",
+     "x": 0.72,
+     "expr": "big_smile",
+     "pose": "point",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "blocks",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "baba",
+     "text": "We can do it together. One toy at a time."
+    },
+    {
+     "who": "lina",
+     "text": "Blocks in the box. Books on the shelf."
+    },
+    {
+     "who": "narrator",
+     "text": "So they sang a little song and picked up every toy."
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hug"
+    },
+    {
+     "id": "baba",
+     "x": 0.72,
+     "expr": "proud",
+     "pose": "hands_up",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "teddy",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.3
+    }
+   ],
+   "sparkle": true,
+   "lines": [
+    {
+     "who": "lina",
+     "text": "Teddy! You were under the pillow!"
+    },
+    {
+     "who": "baba",
+     "text": "Great tidying, Lina."
+    },
+    {
+     "who": "narrator",
+     "text": "Put your toys away, and you can find them again."
+    }
+   ]
+  }
+ ],
+ "chant": [
+  "Tidy up",
+  "Toys away",
+  "I can help"
+ ],
+ "youtube": {
+  "title": "Lina Tidies Her Toys | Good Manners Story for Kids #shorts",
+  "description": "Lina cannot find her teddy because toys are all over the floor. With Baba's help she puts them away, one at a time. A gentle 1-minute story that helps little ones learn to tidy up.\n\nSay it with Lina: \"Tidy up\", \"Toys away\" and \"I can help\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": [
+   "good manners for kids",
+   "tidy up story",
+   "cleaning up toys",
+   "helping at home for kids",
+   "kids stories",
+   "toddler tidy up",
+   "preschool learning",
+   "good habits for kids",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}

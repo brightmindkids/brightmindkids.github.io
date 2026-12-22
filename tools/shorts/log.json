@@ -39,5 +39,33 @@
   "bg": "park",
   "youtube": "https://www.youtube.com/watch?v=hxInCNd5VY8",
   "tiktok": "https://www.tiktok.com/@brightmindkids_books/video/7722071013713890581"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "11:00",
+  "slug": "sami-washes-hands",
+  "manner": "Washing hands",
+  "title": "Sami Washes His Hands | Good Manners Story for Kids #shorts",
+  "characters": [
+   "sami",
+   "mama"
+  ],
+  "bg": "kitchen",
+  "youtube": "https://www.youtube.com/watch?v=no4aqEhW7xQ",
+  "tiktok": "https://www.tiktok.com/@brightmindkids_books/video/7722119302148738325"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "13:00",
+  "slug": "lina-tidies-toys",
+  "manner": "Tidying up toys",
+  "title": "Lina Tidies Her Toys | Good Manners Story for Kids #shorts",
+  "characters": [
+   "lina",
+   "baba"
+  ],
+  "bg": "home",
+  "youtube": "https://www.youtube.com/watch?v=-3kU-AFutGA",
+  "tiktok": "https://www.tiktok.com/@brightmindkids_books/video/7722119306246507784"
  }
 ]

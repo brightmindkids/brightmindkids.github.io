@@ -1,0 +1,200 @@
+{
+ "slug": "sami-washes-hands",
+ "title": "Muddy hands and yummy cookies? Uh-oh!",
+ "manner": "Washing hands",
+ "scenes": [
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hands_up"
+    },
+    {
+     "id": "mama",
+     "x": 0.72,
+     "expr": "happy",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "cookies",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Muddy hands and yummy cookies! What should Sami do first?"
+    },
+    {
+     "who": "sami",
+     "text": "Mama, the cookies smell so good!"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.3,
+     "expr": "happy",
+     "pose": "point"
+    },
+    {
+     "id": "mama",
+     "x": 0.72,
+     "expr": "surprised",
+     "pose": "hands_up",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "cookies",
+     "x": 0.5,
+     "y": 0.78
+    }
+   ],
+   "lines": [
+    {
+     "who": "mama",
+     "text": "Wait, Sami! You were playing in the garden."
+    },
+    {
+     "who": "narrator",
+     "text": "His hands were covered in dirt, and dirt carries tiny germs."
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.45,
+     "expr": "thinking",
+     "pose": "down"
+    }
+   ],
+   "props": [
+    {
+     "id": "cookies",
+     "x": 0.75,
+     "y": 0.77
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Sami looked at his hands. Germs could give him a tummy ache."
+    },
+    {
+     "who": "narrator",
+     "text": "He thought: what goes on my hands can go in my tummy."
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.3,
+     "expr": "happy",
+     "pose": "open"
+    },
+    {
+     "id": "mama",
+     "x": 0.72,
+     "expr": "big_smile",
+     "pose": "point",
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mama",
+     "text": "Water and soap. Rub, rub, rub, while we count to twenty."
+    },
+    {
+     "who": "sami",
+     "text": "Front, back, and between my fingers!"
+    },
+    {
+     "who": "narrator",
+     "text": "Sami scrubbed until the bubbles covered every finger, then he dried them well."
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.3,
+     "expr": "proud",
+     "pose": "hands_up"
+    },
+    {
+     "id": "mama",
+     "x": 0.72,
+     "expr": "big_smile",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "cookies",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.3
+    }
+   ],
+   "sparkle": true,
+   "lines": [
+    {
+     "who": "sami",
+     "text": "All clean! May I have a cookie, please?"
+    },
+    {
+     "who": "mama",
+     "text": "Yes, you may. Great washing!"
+    },
+    {
+     "who": "narrator",
+     "text": "Wash your hands before you eat, and stay happy and healthy."
+    }
+   ]
+  }
+ ],
+ "chant": [
+  "Soap and water",
+  "Rub, rub, rub",
+  "All clean"
+ ],
+ "youtube": {
+  "title": "Sami Washes His Hands | Good Manners Story for Kids #shorts",
+  "description": "Sami wants a cookie, but his hands are dirty from the garden. Mama shows him how to wash with soap and water before eating. A gentle 1-minute story that helps little ones learn to wash their hands.\n\nSay it with Sami: \"Soap and water\", \"Rub, rub, rub\" and \"All clean\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": [
+   "good manners for kids",
+   "washing hands story",
+   "wash your hands for kids",
+   "healthy habits for kids",
+   "kids stories",
+   "germs for kids",
+   "preschool learning",
+   "toddler hygiene",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}
