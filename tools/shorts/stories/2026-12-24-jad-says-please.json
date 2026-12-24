@@ -1,0 +1,258 @@
+{
+ "slug": "jad-says-please",
+ "title": "Jad is thirsty! What is the magic word?",
+ "manner": "Saying please",
+ "scenes": [
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "surprised",
+     "pose": "point"
+    },
+    {
+     "id": "baba",
+     "x": 0.72,
+     "expr": "happy",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "cup",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.3
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Jad is very thirsty! What is the magic word?"
+    },
+    {
+     "who": "jad",
+     "text": "Baba! Juice! Now!"
+    },
+    {
+     "who": "baba",
+     "text": "Hmm? What did you say, Jad?"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "upset",
+     "pose": "hands_up"
+    },
+    {
+     "id": "baba",
+     "x": 0.72,
+     "expr": "surprised",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "cup",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.3
+    }
+   ],
+   "lines": [
+    {
+     "who": "baba",
+     "text": "Oh! That sounded very loud, little one."
+    },
+    {
+     "who": "narrator",
+     "text": "Jad wanted his juice, but he forgot something."
+    },
+    {
+     "who": "jad",
+     "text": "But I want it right now!"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.45,
+     "expr": "thinking",
+     "pose": "down"
+    }
+   ],
+   "props": [
+    {
+     "id": "cup",
+     "x": 0.75,
+     "y": 0.77,
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "who": "jad",
+     "text": "Hmm. How can I ask in a kind way?"
+    },
+    {
+     "who": "narrator",
+     "text": "Jad remembered one small, magic word."
+    },
+    {
+     "who": "jad",
+     "text": "I know! I can say please."
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "happy",
+     "pose": "open"
+    },
+    {
+     "id": "baba",
+     "x": 0.72,
+     "expr": "happy",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "cup",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.3
+    }
+   ],
+   "lines": [
+    {
+     "who": "jad",
+     "text": "Baba, may I have some juice, please?"
+    },
+    {
+     "who": "baba",
+     "text": "Of course you can! What a kind way to ask."
+    },
+    {
+     "who": "narrator",
+     "text": "Jad used a soft voice and a big smile."
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hold"
+    },
+    {
+     "id": "baba",
+     "x": 0.72,
+     "expr": "proud",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "cup",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.3
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Baba filled the cup with cool, sweet juice."
+    },
+    {
+     "who": "jad",
+     "text": "Thank you, Baba! Yum!"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hands_up"
+    },
+    {
+     "id": "baba",
+     "x": 0.72,
+     "expr": "big_smile",
+     "pose": "wave",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "heart",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "baba",
+     "text": "I love to help when you say please."
+    },
+    {
+     "who": "narrator",
+     "text": "A little please makes asking sound kind."
+    },
+    {
+     "who": "jad",
+     "text": "Please is my magic word!"
+    }
+   ],
+   "sparkle": true
+  }
+ ],
+ "chant": [
+  "Please",
+  "May I have some, please?"
+ ],
+ "youtube": {
+  "title": "Jad Says Please | Good Manners Story for Kids #shorts",
+  "description": "Jad is thirsty and shouts for juice. Then he stops and finds a kinder way to ask. A gentle 1-minute story that helps little ones learn to say please.\n\nSay it with Jad: \"Please\" and \"May I have some, please?\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": [
+   "good manners for kids",
+   "saying please",
+   "magic words for kids",
+   "toddler manners",
+   "kindness story for kids",
+   "kids stories",
+   "preschool learning",
+   "good habits for kids",
+   "polite words for toddlers",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}
