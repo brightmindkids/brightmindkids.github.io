@@ -1,0 +1,250 @@
+{
+ "slug": "lina-waits-for-teta",
+ "title": "A big gift! Can Lina wait to open it?",
+ "manner": "Patience",
+ "scenes": [
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "surprised",
+     "pose": "point"
+    },
+    {
+     "id": "mama",
+     "x": 0.72,
+     "expr": "happy",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "gift",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.5
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "A big gift! Can Lina wait to open it?"
+    },
+    {
+     "who": "lina",
+     "text": "Mama, look at the ribbon! Can I open it now?"
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "upset",
+     "pose": "down"
+    },
+    {
+     "id": "mama",
+     "x": 0.72,
+     "expr": "happy",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "gift",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.5
+    }
+   ],
+   "lines": [
+    {
+     "who": "mama",
+     "text": "Not yet, sweetie. Let us wait for Teta."
+    },
+    {
+     "who": "lina",
+     "text": "But waiting is so hard!"
+    },
+    {
+     "who": "narrator",
+     "text": "Lina felt wiggly all over."
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.45,
+     "expr": "thinking",
+     "pose": "down"
+    }
+   ],
+   "props": [
+    {
+     "id": "gift",
+     "x": 0.75,
+     "y": 0.77,
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Lina thought about Teta, who wanted to see her happy face."
+    },
+    {
+     "who": "lina",
+     "text": "Hmm. I can wait. I will draw a picture while I wait."
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.35,
+     "expr": "happy",
+     "pose": "hold"
+    },
+    {
+     "id": "mama",
+     "x": 0.72,
+     "expr": "proud",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "crayons",
+     "x": 0.52,
+     "y": 0.78,
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "She drew a big red heart, and the time went by."
+    },
+    {
+     "who": "mama",
+     "text": "You are being so patient, Lina."
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hands_up"
+    },
+    {
+     "id": "teta",
+     "x": 0.72,
+     "expr": "big_smile",
+     "pose": "wave",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "gift",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.4
+    }
+   ],
+   "lines": [
+    {
+     "who": "teta",
+     "text": "Hello, my dear! I am here."
+    },
+    {
+     "who": "lina",
+     "text": "Teta! I waited for you!"
+    },
+    {
+     "who": "narrator",
+     "text": "They opened the gift together."
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hug"
+    },
+    {
+     "id": "teta",
+     "x": 0.72,
+     "expr": "happy",
+     "pose": "hug",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "heart",
+     "x": 0.5,
+     "y": 0.76,
+     "scale": 1.2
+    }
+   ],
+   "sparkle": true,
+   "lines": [
+    {
+     "who": "teta",
+     "text": "A heart for me? Thank you for waiting."
+    },
+    {
+     "who": "lina",
+     "text": "Waiting was worth it!"
+    },
+    {
+     "who": "narrator",
+     "text": "Good things feel even better when we wait together."
+    }
+   ]
+  }
+ ],
+ "chant": [
+  "I can wait",
+  "My turn will come"
+ ],
+ "youtube": {
+  "title": "Lina Learns to Wait | Good Manners Story for Kids #shorts",
+  "description": "There is a big gift, and Lina wants to open it right now. Mama asks her to wait for Teta, so Lina finds something to do while she waits. A gentle 1-minute story that helps little ones practise patience.\n\nSay it with Lina: \"I can wait\" and \"My turn will come\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": [
+   "good manners for kids",
+   "patience for kids",
+   "learning to wait",
+   "waiting story for toddlers",
+   "kindness story for kids",
+   "kids stories",
+   "preschool learning",
+   "good habits for kids",
+   "toddler manners",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}
