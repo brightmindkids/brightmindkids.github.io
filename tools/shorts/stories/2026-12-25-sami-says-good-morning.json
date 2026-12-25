@@ -1,0 +1,259 @@
+{
+ "slug": "sami-says-good-morning",
+ "title": "Ms. Sara said hello. Why is Sami so quiet?",
+ "manner": "Greeting people",
+ "scenes": [
+  {
+   "bg": "classroom",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.3,
+     "expr": "shy",
+     "pose": "down"
+    },
+    {
+     "id": "ms_sara",
+     "x": 0.72,
+     "expr": "happy",
+     "pose": "wave",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "backpack",
+     "x": 0.5,
+     "y": 0.78,
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Ms. Sara said good morning. Why is Sami so quiet?"
+    },
+    {
+     "who": "ms_sara",
+     "text": "Good morning, Sami!"
+    },
+    {
+     "who": "narrator",
+     "text": "Sami looked at his shoes and said nothing."
+    }
+   ]
+  },
+  {
+   "bg": "classroom",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.3,
+     "expr": "shy",
+     "pose": "down"
+    },
+    {
+     "id": "ms_sara",
+     "x": 0.72,
+     "expr": "sad",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "backpack",
+     "x": 0.5,
+     "y": 0.78,
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "who": "ms_sara",
+     "text": "Oh. Maybe Sami did not hear me."
+    },
+    {
+     "who": "narrator",
+     "text": "Ms. Sara felt a little sad. She likes to hear hello."
+    }
+   ]
+  },
+  {
+   "bg": "classroom",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.45,
+     "expr": "thinking",
+     "pose": "down"
+    }
+   ],
+   "props": [
+    {
+     "id": "backpack",
+     "x": 0.75,
+     "y": 0.78,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "sami",
+     "text": "Hmm. How would I feel if nobody said hello to me?"
+    },
+    {
+     "who": "narrator",
+     "text": "Sami took a big breath."
+    },
+    {
+     "who": "sami",
+     "text": "I would feel sad. I can try!"
+    }
+   ]
+  },
+  {
+   "bg": "classroom",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.3,
+     "expr": "happy",
+     "pose": "wave"
+    },
+    {
+     "id": "ms_sara",
+     "x": 0.72,
+     "expr": "big_smile",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "backpack",
+     "x": 0.5,
+     "y": 0.78,
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "who": "sami",
+     "text": "Good morning, Ms. Sara!"
+    },
+    {
+     "who": "ms_sara",
+     "text": "Good morning, Sami! What a happy hello!"
+    },
+    {
+     "who": "narrator",
+     "text": "Sami looked up, smiled and used his friendly voice."
+    }
+   ]
+  },
+  {
+   "bg": "classroom",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "wave"
+    },
+    {
+     "id": "omar",
+     "x": 0.7,
+     "expr": "happy",
+     "pose": "wave",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "book",
+     "x": 0.5,
+     "y": 0.78,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Then his friend Omar came in."
+    },
+    {
+     "who": "sami",
+     "text": "Hello, Omar! Good morning!"
+    },
+    {
+     "who": "omar",
+     "text": "Good morning, Sami! Hello to you too!"
+    }
+   ]
+  },
+  {
+   "bg": "classroom",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hands_up"
+    },
+    {
+     "id": "ms_sara",
+     "x": 0.72,
+     "expr": "proud",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "star",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "ms_sara",
+     "text": "A kind hello makes everyone smile."
+    },
+    {
+     "who": "narrator",
+     "text": "Saying hello is a little gift we give each day."
+    },
+    {
+     "who": "sami",
+     "text": "Good morning, everybody!"
+    }
+   ],
+   "sparkle": true
+  }
+ ],
+ "chant": [
+  "Hello!",
+  "Good morning!"
+ ],
+ "youtube": {
+  "title": "Sami Says Good Morning | Good Manners Story for Kids #shorts",
+  "description": "Ms. Sara says good morning, but shy Sami looks at his shoes. Then he thinks about how it feels when nobody says hello, and finds his friendly voice. A gentle 1-minute story that helps little ones learn to greet people.\n\nSay it with Sami: \"Hello!\" and \"Good morning!\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": [
+   "good manners for kids",
+   "greeting people for kids",
+   "saying hello",
+   "greetings for kids",
+   "shy kids",
+   "kindness story for kids",
+   "kids stories",
+   "preschool learning",
+   "social skills for kids",
+   "polite words for toddlers",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}
