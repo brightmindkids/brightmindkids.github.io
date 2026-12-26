@@ -1,0 +1,269 @@
+{
+ "slug": "omar-helps-jad-up",
+ "title": "Oh no! Jad fell down. Will Omar help?",
+ "manner": "Helping someone who fell",
+ "scenes": [
+  {
+   "bg": "street",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "cry",
+     "pose": "down"
+    },
+    {
+     "id": "omar",
+     "x": 0.72,
+     "expr": "surprised",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "apple",
+     "x": 0.48,
+     "y": 0.79,
+     "scale": 1.0
+    },
+    {
+     "id": "apple",
+     "x": 0.15,
+     "y": 0.78,
+     "scale": 0.9
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Oh no! Little Jad fell down. Will Omar help?"
+    },
+    {
+     "who": "jad",
+     "text": "Ouch! My apples!"
+    },
+    {
+     "who": "narrator",
+     "text": "His shiny apples rolled all over the street."
+    }
+   ]
+  },
+  {
+   "bg": "street",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "sad",
+     "pose": "down"
+    },
+    {
+     "id": "omar",
+     "x": 0.72,
+     "expr": "upset",
+     "pose": "point",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "apple",
+     "x": 0.48,
+     "y": 0.79,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Omar wanted to run to the shop. He almost walked by."
+    },
+    {
+     "who": "omar",
+     "text": "Someone else can help him."
+    },
+    {
+     "who": "narrator",
+     "text": "Jad sat on the ground, all alone."
+    }
+   ]
+  },
+  {
+   "bg": "street",
+   "chars": [
+    {
+     "id": "omar",
+     "x": 0.5,
+     "expr": "thinking",
+     "pose": "down"
+    }
+   ],
+   "props": [
+    {
+     "id": "apple",
+     "x": 0.25,
+     "y": 0.79,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "omar",
+     "text": "Hmm. How would I feel if I fell and nobody stopped?"
+    },
+    {
+     "who": "omar",
+     "text": "I would feel sad. I will help!"
+    },
+    {
+     "who": "narrator",
+     "text": "Omar stopped and turned around."
+    }
+   ]
+  },
+  {
+   "bg": "street",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "sad",
+     "pose": "down"
+    },
+    {
+     "id": "omar",
+     "x": 0.7,
+     "expr": "happy",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "apple",
+     "x": 0.5,
+     "y": 0.79,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "omar",
+     "text": "Are you okay, Jad? Let me help you up."
+    },
+    {
+     "who": "jad",
+     "text": "My knee hurts a little."
+    },
+    {
+     "who": "omar",
+     "text": "Hold my hand. Up you go!"
+    }
+   ]
+  },
+  {
+   "bg": "street",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "happy",
+     "pose": "open"
+    },
+    {
+     "id": "omar",
+     "x": 0.7,
+     "expr": "big_smile",
+     "pose": "hold",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "apple",
+     "x": 0.5,
+     "y": 0.79,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Omar helped Jad stand. Then he picked up every apple."
+    },
+    {
+     "who": "omar",
+     "text": "Here are your apples!"
+    },
+    {
+     "who": "jad",
+     "text": "Thank you, Omar!"
+    }
+   ]
+  },
+  {
+   "bg": "street",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hug"
+    },
+    {
+     "id": "omar",
+     "x": 0.7,
+     "expr": "proud",
+     "pose": "hands_up",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "heart",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "When someone falls, we stop and help."
+    },
+    {
+     "who": "jad",
+     "text": "Omar is my helper!"
+    },
+    {
+     "who": "omar",
+     "text": "Friends help friends!"
+    }
+   ],
+   "sparkle": true
+  }
+ ],
+ "chant": [
+  "Are you okay?",
+  "Let me help you!"
+ ],
+ "youtube": {
+  "title": "Omar Helps Jad Up | Good Manners Story for Kids #shorts",
+  "description": "Little Jad trips and drops his apples, and Omar almost walks by. Then he thinks about how it would feel if nobody stopped for him, turns around and helps. A gentle 1-minute story that teaches kids to stop and help someone who fell.\n\nSay it with Omar: \"Are you okay?\" and \"Let me help you!\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": [
+   "good manners for kids",
+   "helping others for kids",
+   "kindness story for kids",
+   "empathy for kids",
+   "helping a friend",
+   "kids stories",
+   "preschool learning",
+   "social skills for kids",
+   "toddler manners",
+   "bedtime stories for kids",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}
