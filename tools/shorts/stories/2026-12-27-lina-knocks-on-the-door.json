@@ -1,0 +1,249 @@
+{
+ "slug": "lina-knocks-on-the-door",
+ "title": "Bang! Lina ran into Teta's room. Oops!",
+ "manner": "Knocking before entering",
+ "scenes": [
+  {
+   "bg": "bedroom",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "point"
+    },
+    {
+     "id": "teta",
+     "x": 0.66,
+     "expr": "surprised",
+     "pose": "hands_up",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "book",
+     "x": 0.55,
+     "y": 0.79,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Bang! Lina ran into Teta's room without knocking."
+    },
+    {
+     "who": "lina",
+     "text": "Teta! Look at my picture!"
+    },
+    {
+     "who": "narrator",
+     "text": "Teta jumped. Her book fell on the floor."
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "surprised",
+     "pose": "down"
+    },
+    {
+     "id": "teta",
+     "x": 0.66,
+     "expr": "sad",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "book",
+     "x": 0.55,
+     "y": 0.79,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "teta",
+     "text": "Oh, Lina! You gave me a big surprise."
+    },
+    {
+     "who": "narrator",
+     "text": "The loud door made her heart jump."
+    },
+    {
+     "who": "lina",
+     "text": "I'm sorry, Teta. I was so excited."
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "thinking",
+     "pose": "down"
+    },
+    {
+     "id": "teta",
+     "x": 0.66,
+     "expr": "happy",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [],
+   "lines": [
+    {
+     "who": "teta",
+     "text": "Before we open a closed door, we knock and wait."
+    },
+    {
+     "who": "narrator",
+     "text": "Lina thought. How would she feel?"
+    },
+    {
+     "who": "lina",
+     "text": "I would want a knock too!"
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.5,
+     "expr": "proud",
+     "pose": "hands_up"
+    }
+   ],
+   "props": [],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "So Lina stepped out and closed the door softly."
+    },
+    {
+     "who": "narrator",
+     "text": "Then she knocked. Knock, knock, knock!"
+    },
+    {
+     "who": "lina",
+     "text": "Teta, may I come in?"
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "happy",
+     "pose": "hold"
+    },
+    {
+     "id": "teta",
+     "x": 0.66,
+     "expr": "big_smile",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "flowers",
+     "x": 0.5,
+     "y": 0.78,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "teta",
+     "text": "Yes, come in, my sweet girl!"
+    },
+    {
+     "who": "lina",
+     "text": "I made you a picture of flowers!"
+    },
+    {
+     "who": "narrator",
+     "text": "Teta loved it, and the gentle knock too."
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "chars": [
+    {
+     "id": "lina",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hug"
+    },
+    {
+     "id": "teta",
+     "x": 0.7,
+     "expr": "proud",
+     "pose": "hug",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "heart",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "When a door is closed, we knock and wait."
+    },
+    {
+     "who": "lina",
+     "text": "Knock, knock! May I come in?"
+    },
+    {
+     "who": "teta",
+     "text": "Thank you for knocking, Lina!"
+    }
+   ],
+   "sparkle": true
+  }
+ ],
+ "chant": [
+  "Knock, knock!",
+  "May I come in?"
+ ],
+ "youtube": {
+  "title": "Lina Knocks Before Entering | Good Manners Story for Kids #shorts",
+  "description": "Lina is so excited to show Teta her drawing that she bursts into the room without knocking, and Teta gets a big fright. Lina thinks about how she would feel, steps back out and knocks gently. A warm 1-minute story that teaches kids to knock and wait before opening a closed door.\n\nSay it with Lina: \"Knock, knock!\" and \"May I come in?\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": [
+   "good manners for kids",
+   "knocking before entering",
+   "knock on the door for kids",
+   "respecting privacy for kids",
+   "manners story for kids",
+   "kids stories",
+   "preschool learning",
+   "social skills for kids",
+   "toddler manners",
+   "grandma story for kids",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}
