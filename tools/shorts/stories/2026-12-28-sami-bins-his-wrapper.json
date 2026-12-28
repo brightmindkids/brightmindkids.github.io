@@ -1,0 +1,258 @@
+{
+ "slug": "sami-bins-his-wrapper",
+ "title": "Plop! Sami dropped his wrapper on the grass",
+ "manner": "Not littering",
+ "scenes": [
+  {
+   "bg": "park",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.25,
+     "expr": "big_smile",
+     "pose": "wave"
+    },
+    {
+     "id": "baba",
+     "x": 0.75,
+     "expr": "happy",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Plop! Sami dropped his wrapper on the grass."
+    },
+    {
+     "who": "narrator",
+     "text": "He had just finished his snack at the park."
+    },
+    {
+     "who": "sami",
+     "text": "I'm done! Let's go play, Baba!"
+    }
+   ]
+  },
+  {
+   "bg": "park",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.25,
+     "expr": "surprised",
+     "pose": "down"
+    },
+    {
+     "id": "baba",
+     "x": 0.75,
+     "expr": "thinking",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "flowers",
+     "x": 0.5,
+     "y": 0.78,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "baba",
+     "text": "Wait, Sami. Who will pick up that wrapper?"
+    },
+    {
+     "who": "sami",
+     "text": "Somebody else will."
+    },
+    {
+     "who": "narrator",
+     "text": "But the wind blew it toward the flowers."
+    }
+   ]
+  },
+  {
+   "bg": "park",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.25,
+     "expr": "thinking",
+     "pose": "down"
+    },
+    {
+     "id": "baba",
+     "x": 0.75,
+     "expr": "happy",
+     "pose": "wave",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "flowers",
+     "x": 0.5,
+     "y": 0.78,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Sami looked at the pretty park."
+    },
+    {
+     "who": "sami",
+     "text": "If everybody left trash here, the park would be sad."
+    },
+    {
+     "who": "baba",
+     "text": "That's right. We keep our park clean."
+    }
+   ]
+  },
+  {
+   "bg": "park",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.5,
+     "expr": "proud",
+     "pose": "hold"
+    }
+   ],
+   "props": [
+    {
+     "id": "trash",
+     "x": 0.72,
+     "y": 0.79,
+     "scale": 1.0
+    },
+    {
+     "id": "cup",
+     "x": 0.28,
+     "y": 0.79,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "So Sami picked up the wrapper and found a trash bin."
+    },
+    {
+     "who": "sami",
+     "text": "Into the bin you go!"
+    },
+    {
+     "who": "narrator",
+     "text": "He even picked up a cup someone else left."
+    }
+   ]
+  },
+  {
+   "bg": "park",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.25,
+     "expr": "big_smile",
+     "pose": "hands_up"
+    },
+    {
+     "id": "baba",
+     "x": 0.75,
+     "expr": "proud",
+     "pose": "hands_up",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "star",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "who": "baba",
+     "text": "Great job, Sami! The park says thank you."
+    },
+    {
+     "who": "sami",
+     "text": "Clean park, happy park!"
+    }
+   ]
+  },
+  {
+   "bg": "park",
+   "chars": [
+    {
+     "id": "sami",
+     "x": 0.27,
+     "expr": "big_smile",
+     "pose": "hug"
+    },
+    {
+     "id": "baba",
+     "x": 0.73,
+     "expr": "proud",
+     "pose": "hug",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "heart",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "When we have trash, we put it in the bin."
+    },
+    {
+     "who": "sami",
+     "text": "Bin it, don't drop it!"
+    },
+    {
+     "who": "baba",
+     "text": "Now let's go play!"
+    }
+   ],
+   "sparkle": true
+  }
+ ],
+ "chant": [
+  "Bin it, don't drop it!",
+  "Keep it clean!"
+ ],
+ "youtube": {
+  "title": "Sami Keeps the Park Clean | Good Manners Story for Kids #shorts",
+  "description": "Sami drops his snack wrapper on the grass at the park and wants to run off to play, but the wind blows it toward the flowers. With Baba's gentle question, Sami thinks about how a messy park would feel, picks up his wrapper and even a cup someone else left. A warm 1-minute story that teaches kids not to litter and to put trash in the bin.\n\nSay it with Sami: \"Bin it, don't drop it!\" and \"Keep it clean!\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": [
+   "good manners for kids",
+   "no littering for kids",
+   "keep the park clean",
+   "put trash in the bin",
+   "manners story for kids",
+   "kids stories",
+   "preschool learning",
+   "social skills for kids",
+   "toddler manners",
+   "caring for nature kids",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}
