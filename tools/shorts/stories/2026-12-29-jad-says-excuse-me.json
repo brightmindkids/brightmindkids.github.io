@@ -1,0 +1,271 @@
+{
+ "slug": "jad-says-excuse-me",
+ "title": "Mama! Mama! Jad can't wait to tell her!",
+ "manner": "Not interrupting",
+ "scenes": [
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.2,
+     "expr": "big_smile",
+     "pose": "hold"
+    },
+    {
+     "id": "mama",
+     "x": 0.5,
+     "expr": "happy",
+     "pose": "down"
+    },
+    {
+     "id": "baba",
+     "x": 0.8,
+     "expr": "happy",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "flowers",
+     "x": 0.15,
+     "y": 0.79,
+     "scale": 0.9
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Mama! Mama! Jad can't wait to tell her something!"
+    },
+    {
+     "who": "narrator",
+     "text": "But Mama was talking with Baba."
+    },
+    {
+     "who": "jad",
+     "text": "Mama! Look! Mama! Mama!"
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.2,
+     "expr": "upset",
+     "pose": "hands_up"
+    },
+    {
+     "id": "mama",
+     "x": 0.5,
+     "expr": "surprised",
+     "pose": "down",
+     "flip": true
+    },
+    {
+     "id": "baba",
+     "x": 0.8,
+     "expr": "surprised",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [],
+   "lines": [
+    {
+     "who": "mama",
+     "text": "Oh, Jad! I can't hear Baba."
+    },
+    {
+     "who": "narrator",
+     "text": "Jad talked louder and louder. Now nobody could hear anybody!"
+    },
+    {
+     "who": "jad",
+     "text": "But I want to talk now!"
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "thinking",
+     "pose": "down"
+    },
+    {
+     "id": "mama",
+     "x": 0.72,
+     "expr": "happy",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "flowers",
+     "x": 0.15,
+     "y": 0.79,
+     "scale": 0.9
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Jad stopped. How would he feel if someone talked over him?"
+    },
+    {
+     "who": "jad",
+     "text": "I would feel sad."
+    },
+    {
+     "who": "mama",
+     "text": "Next time, say excuse me, and wait a little."
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.2,
+     "expr": "shy",
+     "pose": "cover"
+    },
+    {
+     "id": "mama",
+     "x": 0.5,
+     "expr": "happy",
+     "pose": "down"
+    },
+    {
+     "id": "baba",
+     "x": 0.8,
+     "expr": "happy",
+     "pose": "down",
+     "flip": true
+    }
+   ],
+   "props": [],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "So Jad came close and waited quietly."
+    },
+    {
+     "who": "jad",
+     "text": "Excuse me, Mama."
+    },
+    {
+     "who": "narrator",
+     "text": "Mama finished her words. Then she turned to Jad."
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hold"
+    },
+    {
+     "id": "mama",
+     "x": 0.72,
+     "expr": "big_smile",
+     "pose": "open",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "flowers",
+     "x": 0.5,
+     "y": 0.78,
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "who": "mama",
+     "text": "Thank you for waiting, Jad. What is it?"
+    },
+    {
+     "who": "jad",
+     "text": "I picked flowers for you!"
+    },
+    {
+     "who": "mama",
+     "text": "Oh, how lovely!"
+    }
+   ]
+  },
+  {
+   "bg": "home",
+   "chars": [
+    {
+     "id": "jad",
+     "x": 0.3,
+     "expr": "big_smile",
+     "pose": "hug"
+    },
+    {
+     "id": "mama",
+     "x": 0.72,
+     "expr": "proud",
+     "pose": "hug",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "id": "heart",
+     "x": 0.5,
+     "y": 0.77,
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "When someone is talking, we say excuse me and wait our turn."
+    },
+    {
+     "who": "jad",
+     "text": "Excuse me, then I wait!"
+    }
+   ],
+   "sparkle": true
+  }
+ ],
+ "chant": [
+  "Excuse me",
+  "I can wait"
+ ],
+ "youtube": {
+  "title": "Jad Says Excuse Me | Good Manners Story for Kids #shorts",
+  "description": "Little Jad has something exciting to tell Mama, so he shouts \"Mama! Mama!\" while she is talking with Baba, and soon nobody can hear anybody. Jad stops to think how he would feel, then comes close, says \"Excuse me\" and waits. A gentle 1-minute story that teaches young children not to interrupt and to wait their turn to talk.\n\nSay it with Jad: \"Excuse me\" and \"I can wait\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": [
+   "good manners for kids",
+   "not interrupting for kids",
+   "how to say excuse me",
+   "teaching kids not to interrupt",
+   "manners story for kids",
+   "kids stories",
+   "toddler manners",
+   "preschool learning",
+   "social skills for kids",
+   "waiting your turn to talk",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}
