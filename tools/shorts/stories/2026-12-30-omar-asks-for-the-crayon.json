@@ -1,0 +1,102 @@
+{
+ "slug": "omar-asks-for-the-crayon",
+ "title": "Whoosh! Omar took Lina's red crayon!",
+ "manner": "Asking before taking",
+ "scenes": [
+  {
+   "bg": "garden",
+   "chars": [
+    {"id": "omar", "x": 0.28, "expr": "big_smile", "pose": "point"},
+    {"id": "lina", "x": 0.72, "expr": "happy", "pose": "hold", "flip": true}
+   ],
+   "props": [{"id": "crayons", "x": 0.5, "y": 0.78, "scale": 1.2}],
+   "lines": [
+    {"who": "narrator", "text": "Whoosh! Omar took Lina's red crayon!"},
+    {"who": "narrator", "text": "Lina was drawing a big flower in the garden."},
+    {"who": "omar", "text": "Ooh, red! I need red for my apple."}
+   ]
+  },
+  {
+   "bg": "garden",
+   "chars": [
+    {"id": "omar", "x": 0.28, "expr": "surprised", "pose": "hold"},
+    {"id": "lina", "x": 0.72, "expr": "upset", "pose": "hands_up", "flip": true}
+   ],
+   "props": [{"id": "crayons", "x": 0.5, "y": 0.78, "scale": 1.2}],
+   "lines": [
+    {"who": "lina", "text": "Hey! I was using that!"},
+    {"who": "narrator", "text": "Lina's flower was only half red. Her face felt hot and sad."}
+   ]
+  },
+  {
+   "bg": "garden",
+   "chars": [
+    {"id": "omar", "x": 0.28, "expr": "thinking", "pose": "hold"},
+    {"id": "lina", "x": 0.72, "expr": "sad", "pose": "down", "flip": true}
+   ],
+   "props": [],
+   "lines": [
+    {"who": "narrator", "text": "Omar stopped. How would he feel if someone took his crayon?"},
+    {"who": "omar", "text": "I would feel sad too."},
+    {"who": "narrator", "text": "Before we take something, we ask first."}
+   ]
+  },
+  {
+   "bg": "garden",
+   "chars": [
+    {"id": "omar", "x": 0.3, "expr": "shy", "pose": "open"},
+    {"id": "lina", "x": 0.7, "expr": "surprised", "pose": "down", "flip": true}
+   ],
+   "props": [{"id": "crayons", "x": 0.5, "y": 0.78, "scale": 1.2}],
+   "lines": [
+    {"who": "narrator", "text": "So Omar gave the crayon back."},
+    {"who": "omar", "text": "Sorry, Lina. May I use the red crayon, please?"}
+   ]
+  },
+  {
+   "bg": "garden",
+   "chars": [
+    {"id": "omar", "x": 0.3, "expr": "big_smile", "pose": "hold"},
+    {"id": "lina", "x": 0.7, "expr": "big_smile", "pose": "open", "flip": true}
+   ],
+   "props": [{"id": "apple", "x": 0.5, "y": 0.78, "scale": 1.0}],
+   "lines": [
+    {"who": "lina", "text": "Yes! When my flower is done, it's your turn."},
+    {"who": "narrator", "text": "Lina finished her flower. Then Omar drew a shiny red apple."}
+   ]
+  },
+  {
+   "bg": "garden",
+   "chars": [
+    {"id": "omar", "x": 0.3, "expr": "proud", "pose": "hands_up"},
+    {"id": "lina", "x": 0.7, "expr": "big_smile", "pose": "hands_up", "flip": true}
+   ],
+   "props": [{"id": "star", "x": 0.5, "y": 0.77, "scale": 1.2}],
+   "lines": [
+    {"who": "narrator", "text": "When we want something, we ask first and wait for a yes."},
+    {"who": "omar", "text": "May I, please?"},
+    {"who": "lina", "text": "Yes, you may!"}
+   ],
+   "sparkle": true
+  }
+ ],
+ "chant": ["May I, please?", "Can I have a turn?"],
+ "youtube": {
+  "title": "Omar Asks First | Good Manners Story for Kids #shorts",
+  "description": "Omar needs a red crayon for his apple, so he grabs Lina's crayon right out of her hand while she is still drawing. Omar stops to think how he would feel, gives it back and asks, \"May I use the red crayon, please?\" A gentle 1-minute story that teaches young children to ask before taking and to wait for a yes.\n\nSay it with Omar: \"May I, please?\" and \"Can I have a turn?\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #shorts",
+  "tags": [
+   "good manners for kids",
+   "asking before taking",
+   "teaching kids to ask first",
+   "may I please",
+   "manners story for kids",
+   "kids stories",
+   "toddler manners",
+   "preschool learning",
+   "social skills for kids",
+   "sharing and asking for kids",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}
