@@ -1,0 +1,102 @@
+{
+ "slug": "sami-uses-his-inside-voice",
+ "title": "Uh-oh! Sami is shouting, and Jad is asleep!",
+ "manner": "Inside voice",
+ "scenes": [
+  {
+   "bg": "bedroom",
+   "chars": [
+    {"id": "sami", "x": 0.3, "expr": "big_smile", "pose": "hands_up"},
+    {"id": "teta", "x": 0.7, "expr": "surprised", "pose": "cover", "flip": true}
+   ],
+   "props": [{"id": "star", "x": 0.5, "y": 0.77, "scale": 1.1}],
+   "lines": [
+    {"who": "narrator", "text": "Uh-oh! Sami is shouting, and baby Jad is asleep!"},
+    {"who": "narrator", "text": "It was New Year's Eve, and Sami stayed up late with Teta."},
+    {"who": "sami", "text": "Is it New Year yet? I can't wait!"}
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "chars": [
+    {"id": "sami", "x": 0.3, "expr": "big_smile", "pose": "point"},
+    {"id": "teta", "x": 0.7, "expr": "sad", "pose": "open", "flip": true}
+   ],
+   "props": [],
+   "lines": [
+    {"who": "sami", "text": "Happy New Year! Happy New Year!"},
+    {"who": "narrator", "text": "His voice was so loud that baby Jad woke up and cried."}
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "chars": [
+    {"id": "sami", "x": 0.3, "expr": "thinking", "pose": "down"},
+    {"id": "teta", "x": 0.7, "expr": "happy", "pose": "open", "flip": true}
+   ],
+   "props": [{"id": "teddy", "x": 0.5, "y": 0.78, "scale": 1.0}],
+   "lines": [
+    {"who": "teta", "text": "Sami, at night we use an inside voice. Soft and gentle."},
+    {"who": "narrator", "text": "Sami stopped. How would he feel if a shout woke him up?"},
+    {"who": "sami", "text": "I would feel grumpy and sad."}
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "chars": [
+    {"id": "sami", "x": 0.3, "expr": "shy", "pose": "cover"},
+    {"id": "teta", "x": 0.7, "expr": "happy", "pose": "down", "flip": true}
+   ],
+   "props": [],
+   "lines": [
+    {"who": "narrator", "text": "So Sami made his voice small and soft."},
+    {"who": "sami", "text": "Sorry, Teta. I will use my inside voice."},
+    {"who": "narrator", "text": "Soon Jad was fast asleep again."}
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "chars": [
+    {"id": "sami", "x": 0.3, "expr": "big_smile", "pose": "open"},
+    {"id": "teta", "x": 0.7, "expr": "big_smile", "pose": "open", "flip": true}
+   ],
+   "props": [{"id": "cookies", "x": 0.5, "y": 0.78, "scale": 1.0}],
+   "lines": [
+    {"who": "teta", "text": "Thank you, Sami. Let's count down very quietly."},
+    {"who": "sami", "text": "Three, two, one. Happy New Year!"}
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "chars": [
+    {"id": "sami", "x": 0.32, "expr": "proud", "pose": "hug"},
+    {"id": "teta", "x": 0.68, "expr": "big_smile", "pose": "hug", "flip": true}
+   ],
+   "props": [{"id": "heart", "x": 0.5, "y": 0.76, "scale": 1.1}],
+   "lines": [
+    {"who": "narrator", "text": "When someone is sleeping, we use our inside voice."},
+    {"who": "sami", "text": "Shhh. Happy New Year, everyone!"}
+   ],
+   "sparkle": true
+  }
+ ],
+ "chant": ["Shhh, inside voice", "Happy New Year!"],
+ "youtube": {
+  "title": "Sami Uses His Inside Voice | Good Manners Story for Kids #shorts",
+  "description": "It's New Year's Eve and Sami is so excited that he shouts, waking up baby Jad. Teta gently reminds him that at night we use an inside voice, and Sami thinks about how he would feel. A cozy 1-minute story that teaches young children to speak softly when someone is sleeping.\n\nSay it with Sami: \"Shhh, inside voice\" and \"Happy New Year!\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #newyear #shorts",
+  "tags": [
+   "good manners for kids",
+   "inside voice for kids",
+   "teaching kids to use an inside voice",
+   "new year story for kids",
+   "manners story for kids",
+   "kids stories",
+   "toddler manners",
+   "preschool learning",
+   "social skills for kids",
+   "bedtime story for kids",
+   "kids shorts",
+   "storytime"
+  ]
+ }
+}
