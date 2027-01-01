@@ -1,0 +1,103 @@
+{
+ "slug": "lina-is-gentle-with-jad",
+ "title": "Oh no! Lina told baby Jad to go away!",
+ "manner": "Being gentle with younger siblings",
+ "scenes": [
+  {
+   "bg": "kitchen",
+   "chars": [
+    {"id": "lina", "x": 0.3, "expr": "happy", "pose": "hold"},
+    {"id": "jad", "x": 0.7, "expr": "big_smile", "pose": "hands_up", "flip": true}
+   ],
+   "props": [{"id": "cookies", "x": 0.5, "y": 0.78, "scale": 1.0}],
+   "lines": [
+    {"who": "narrator", "text": "Oh no! Lina told baby Jad to go away!"},
+    {"who": "narrator", "text": "It was New Year's Day, and Lina was making star cookies for the family."},
+    {"who": "jad", "text": "Me help! Me help!"}
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {"id": "lina", "x": 0.3, "expr": "upset", "pose": "open"},
+    {"id": "jad", "x": 0.7, "expr": "cry", "pose": "down", "flip": true}
+   ],
+   "props": [{"id": "cookies", "x": 0.5, "y": 0.78, "scale": 1.0}],
+   "lines": [
+    {"who": "lina", "text": "No, Jad! Go away. You will make a mess!"},
+    {"who": "narrator", "text": "She pushed his little hand away, too hard. Jad began to cry."}
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {"id": "lina", "x": 0.25, "expr": "thinking", "pose": "down"},
+    {"id": "jad", "x": 0.5, "expr": "sad", "pose": "down", "flip": true},
+    {"id": "baba", "x": 0.75, "expr": "happy", "pose": "open", "flip": true}
+   ],
+   "props": [],
+   "lines": [
+    {"who": "baba", "text": "Lina, Jad is little. He just wants to be like you."},
+    {"who": "narrator", "text": "Lina stopped and thought. How would she feel if someone pushed her?"},
+    {"who": "lina", "text": "I would feel sad too."}
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {"id": "lina", "x": 0.32, "expr": "shy", "pose": "hug"},
+    {"id": "jad", "x": 0.68, "expr": "sad", "pose": "down", "flip": true}
+   ],
+   "props": [],
+   "lines": [
+    {"who": "narrator", "text": "So Lina used gentle hands."},
+    {"who": "lina", "text": "Sorry, Jad. Come here. You can help me, gently."}
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {"id": "lina", "x": 0.3, "expr": "big_smile", "pose": "hold"},
+    {"id": "jad", "x": 0.7, "expr": "big_smile", "pose": "hands_up", "flip": true}
+   ],
+   "props": [{"id": "star", "x": 0.5, "y": 0.76, "scale": 1.0}, {"id": "cookies", "x": 0.5, "y": 0.8, "scale": 0.9}],
+   "lines": [
+    {"who": "narrator", "text": "She held his hand, and together they put sprinkles on a big star cookie."},
+    {"who": "jad", "text": "Me did it!"}
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "chars": [
+    {"id": "lina", "x": 0.25, "expr": "proud", "pose": "hug"},
+    {"id": "jad", "x": 0.5, "expr": "big_smile", "pose": "hug", "flip": true},
+    {"id": "baba", "x": 0.75, "expr": "big_smile", "pose": "open", "flip": true}
+   ],
+   "props": [{"id": "heart", "x": 0.5, "y": 0.76, "scale": 1.1}],
+   "lines": [
+    {"who": "narrator", "text": "Little ones need big hearts and gentle hands."},
+    {"who": "lina", "text": "Happy New Year, Jad!"}
+   ],
+   "sparkle": true
+  }
+ ],
+ "chant": ["Gentle hands", "You can help me", "Happy New Year!"],
+ "youtube": {
+  "title": "Lina Is Gentle with Jad | Good Manners Story for Kids #shorts",
+  "description": "On New Year's Day, Lina is baking star cookies and tells her little brother Jad to go away. When Jad cries, Baba reminds her that Jad just wants to be like her, and Lina thinks about how she would feel. A warm 1-minute story that teaches big brothers and sisters to use gentle hands and include little ones.\n\nSay it with Lina: \"Gentle hands\" and \"You can help me\"\n\nA new kindness story every day for kids aged 2 to 8.\nMore stories, printables and books: https://brightmindkids.github.io\n\n#goodmanners #kidsstories #storytime #siblings #newyear #shorts",
+  "tags": [
+   "good manners for kids",
+   "gentle hands for kids",
+   "being gentle with siblings",
+   "big sister story for kids",
+   "sibling kindness story",
+   "new year story for kids",
+   "manners story for kids",
+   "kids stories",
+   "toddler manners",
+   "preschool learning",
+   "social skills for kids",
+   "storytime"
+  ]
+ }
+}
